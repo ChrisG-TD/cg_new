@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Shelf">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14202b">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Asher's Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14202b; --ink2: #1c2c3a; --ink3: #263a4b; --line: #33495c;
+    --paper: #f3ead8; --muted: #9fb0bf; --gold: #f2b134; --ember: #e4572e; --moss: #6fb58a;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper);
+    font: 17px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif; }
+  body { min-height: 100vh; padding: env(safe-area-inset-top) 0 40px; }
+  h1, h2, h3, .display { font-family: "Bricolage Grotesque", system-ui, sans-serif; margin: 0; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+  .hidden { display: none !important; }
+
+  /* PIN */
+  #pin { min-height: 90vh; display: grid; place-items: center; text-align: center; }
+  #pin h1 { font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+  #pin p { color: var(--muted); margin: 6px 0 22px; }
+  .dots { display: flex; gap: 14px; justify-content: center; margin-bottom: 22px; }
+  .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); }
+  .dots i.on { background: var(--gold); border-color: var(--gold); }
+  .pad { display: grid; grid-template-columns: repeat(3, 78px); gap: 12px; justify-content: center; }
+  .pad button { height: 64px; border-radius: 18px; background: var(--ink2); font-size: 26px; font-weight: 700; }
+  .pad button:active { background: var(--ink3); }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+
+  /* header */
+  header { padding: 22px 0 8px; display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 800; letter-spacing: -1.2px; line-height: 1; }
+  header h1 span { color: var(--gold); }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat { background: var(--ink2); border-radius: 12px; padding: 8px 14px; min-width: 92px; }
+  .stat b { display: block; font: 800 24px "Bricolage Grotesque", sans-serif; }
+  .stat small { color: var(--muted); font-size: 13px; }
+
+  /* search */
+  .search { position: relative; margin: 18px 0 10px; }
+  .search input { width: 100%; padding: 18px 20px 18px 54px; border-radius: 18px; border: 2px solid var(--line);
+    background: var(--ink2); font-size: 20px; outline: none; }
+  .search input:focus { border-color: var(--gold); }
+  .search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); opacity: .7; }
+  .results { background: var(--ink2); border-radius: var(--r); margin-top: 8px; overflow: hidden; }
+  .result { display: flex; gap: 14px; align-items: center; padding: 10px 14px; width: 100%; text-align: left;
+    border-top: 1px solid var(--line); }
+  .result:first-child { border-top: 0; }
+  .result:hover, .result:focus { background: var(--ink3); }
+  .result img, .result .ph { width: 44px; height: 66px; border-radius: 4px; object-fit: cover; flex: none; }
+  .result b { display: block; }
+  .result small { color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--moss); color: var(--ink); font-weight: 700; margin-left: 6px; }
+
+  /* banners */
+  .banner { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px;
+    border-radius: var(--r); margin: 10px 0; background: linear-gradient(90deg, #3a2a12, var(--ink2)); border: 1px solid #5c4419; }
+  .banner b { color: var(--gold); }
+  .banner .go { margin-left: auto; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+  /* shelf */
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 22px 0 12px; }
+  .bar h2 { font-size: 24px; margin-right: auto; }
+  .chip { padding: 7px 14px; border-radius: 99px; background: var(--ink2); color: var(--muted); font-size: 15px; }
+  .chip.on { background: var(--paper); color: var(--ink); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 14px; }
+  .book { text-align: left; }
+  .cover { position: relative; aspect-ratio: 2/3; border-radius: 6px; overflow: hidden; background: var(--ink2);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .15s; }
+  .book:hover .cover { transform: translateY(-3px); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { display: flex; flex-direction: column; justify-content: space-between; padding: 10px; height: 100%;
+    font: 800 15px/1.15 "Bricolage Grotesque", sans-serif; color: #fff; }
+  .ph span { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; padding-right: 26px; }
+  .ph small { font: 400 11px "Atkinson Hyperlegible", sans-serif; opacity: .85; }
+  .badge { position: absolute; top: 6px; right: 6px; background: var(--ember); color: #fff; font-weight: 800;
+    font-size: 13px; padding: 2px 7px; border-radius: 99px; }
+  .book .t { font-size: 14px; margin-top: 7px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .book .s { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+
+  /* sheets */
+  .scrim { position: fixed; inset: 0; background: rgba(5,10,15,.72); display: grid; place-items: end center; z-index: 10; }
+  @media (min-width: 700px) { .scrim { place-items: center; } }
+  .sheet { background: var(--ink2); width: min(560px, 100%); max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0;
+    padding: 22px 22px calc(22px + env(safe-area-inset-bottom)); animation: up .2s ease-out; }
+  @media (min-width: 700px) { .sheet { border-radius: 22px; } }
+  @keyframes up { from { transform: translateY(30px); opacity: 0 } }
+  .sheet .top { display: flex; gap: 16px; align-items: flex-start; }
+  .sheet .top .cover { width: 92px; flex: none; }
+  .sheet h3 { font-size: 24px; line-height: 1.1; }
+  .sheet .by { color: var(--muted); margin-top: 4px; }
+  .x { margin-left: auto; font-size: 28px; line-height: 1; color: var(--muted); padding: 0 4px; }
+  .label { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 20px 0 8px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg button { padding: 10px 4px; border-radius: 10px; background: var(--ink3); font-size: 15px; }
+  .seg button.on { background: var(--paper); color: var(--ink); font-weight: 700; }
+  .stars { display: flex; gap: 6px; }
+  .stars button { font-size: 40px; line-height: 1; color: var(--line); transition: transform .1s; }
+  .stars button.on { color: var(--gold); }
+  .stars button:active { transform: scale(1.25); }
+  .stars.small button { font-size: 24px; }
+  textarea, input[type=date] { width: 100%; background: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 12px; outline: none; }
+  textarea:focus, input[type=date]:focus { border-color: var(--gold); }
+  textarea { min-height: 84px; resize: vertical; }
+  .primary { width: 100%; margin-top: 22px; padding: 16px; border-radius: 14px; background: var(--gold); color: var(--ink);
+    font: 800 19px "Bricolage Grotesque", sans-serif; }
+  .primary:disabled { opacity: .5; }
+  .ghost { padding: 12px 14px; border-radius: 12px; background: var(--ink3); }
+  .note { background: var(--ink); border-radius: 12px; padding: 10px 14px; margin-top: 12px; color: var(--muted); }
+  .reads { margin-top: 8px; }
+  .read { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .read .d { min-width: 96px; color: var(--muted); font-size: 15px; }
+  .read .n { font-size: 15px; flex: 1; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .facts { display: flex; gap: 18px; margin-top: 14px; flex-wrap: wrap; }
+  .facts div b { display: block; font: 800 22px "Bricolage Grotesque", sans-serif; }
+  .facts div small { color: var(--muted); font-size: 13px; }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--paper); color: var(--ink);
+    padding: 12px 20px; border-radius: 99px; font-weight: 700; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: r .7s linear infinite; margin: 30px auto; }
+  @keyframes r { to { transform: rotate(1turn) } }
+</style>
+</head>
+<body>
+
+<section id="pin" class="hidden">
+  <div>
+    <h1>Asher's <span style="color:var(--gold)">Shelf</span></h1>
+    <p>Enter your PIN</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<main id="app" class="wrap hidden">
+  <header>
+    <h1>Asher's <span>Shelf</span></h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="What did you just finish?" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="results hidden" id="results"></div>
+  </div>
+
+  <div id="banners"></div>
+
+  <div class="bar">
+    <h2>My books</h2>
+    <button class="chip on" data-view="read">Read</button>
+    <button class="chip" data-view="reading">Reading</button>
+    <button class="chip" data-view="want">Want to read</button>
+  </div>
+  <div class="bar" style="margin-top:0">
+    <span style="color:var(--muted);font-size:14px;margin-right:4px">Sort</span>
+    <button class="chip on" data-sort="recent">Recent</button>
+    <button class="chip" data-sort="stars">Top rated</button>
+    <button class="chip" data-sort="most">Most reread</button>
+    <button class="chip" data-sort="az">A to Z</button>
+  </div>
+  <div class="grid" id="grid"><div class="spin"></div></div>
+</main>
+
+<div id="modal"></div>
+
+<script>
+/* ======= config ======= */
+const API = ''; // Apps Script web app URL goes here
+const OL = 'https://openlibrary.org';
+
+/* ======= state ======= */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let pin = store.get('shelfPin') || '';
+let data = { books: [], reads: [], inbox: [] };
+let view = 'read', sort = 'recent';
+let pendingInbox = null; // inbox item being matched to a cover
+
+/* ======= tiny DOM helper ======= */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false)
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const $ = s => document.querySelector(s);
+
+/* ======= API ======= */
+async function api(action, payload = {}) {
+  if (!API) throw new Error('The backend URL is not set yet.');
+  let res;
+  if (action === 'list') {
+    res = await fetch(`${API}?action=list&pin=${encodeURIComponent(pin)}`);
+  } else {
+    res = await fetch(API, { method: 'POST', body: JSON.stringify({ action, pin, ...payload }) });
+  }
+  const out = await res.json();
+  if (!out.ok) {
+    if (out.error === 'Wrong PIN') { store.del('shelfPin'); pin = ''; showPin(); }
+    throw new Error(out.error || 'Something went wrong');
+  }
+  return out;
+}
+
+async function load() {
+  try {
+    const cached = store.get('shelfCache');
+    if (cached && !data.books.length) { data = JSON.parse(cached); render(); }
+  } catch (e) {}
+  try {
+    const out = await api('list');
+    data = { books: out.books, reads: out.reads, inbox: out.inbox };
+    store.set('shelfCache', JSON.stringify(data));
+    render();
+  } catch (e) { if (pin) toast(e.message); }
+}
+
+/* ======= PIN screen ======= */
+let entry = '';
+function showPin() {
+  $('#app').classList.add('hidden'); $('#pin').classList.remove('hidden');
+  entry = ''; drawDots();
+}
+function drawDots() { [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i < entry.length)); }
+function buildPad() {
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  keys.forEach(k => $('#pad').append(h('button', { style: k ? null : 'visibility:hidden', onclick: () => press(k) }, k)));
+  document.addEventListener('keydown', e => {
+    if ($('#pin').classList.contains('hidden')) return;
+    if (/^\d$/.test(e.key)) press(e.key);
+    if (e.key === 'Backspace') press('⌫');
+  });
+}
+async function press(k) {
+  if (k === '⌫') entry = entry.slice(0, -1); else if (entry.length < 4) entry += k;
+  drawDots();
+  if (entry.length === 4) {
+    pin = entry;
+    try {
+      const out = await api('list');
+      store.set('shelfPin', pin);
+      data = { books: out.books, reads: out.reads, inbox: out.inbox };
+      store.set('shelfCache', JSON.stringify(data));
+      $('#pin').classList.add('hidden'); $('#app').classList.remove('hidden');
+      render();
+    } catch (e) {
+      $('#dots').classList.add('shake');
+      setTimeout(() => { $('#dots').classList.remove('shake'); entry = ''; drawDots(); }, 400);
+      if (e.message !== 'Wrong PIN') toast(e.message);
+    }
+  }
+}
+
+/* ======= derived data ======= */
+function readsFor(id) {
+  return data.reads.filter(r => r.BookID === id).sort((a, b) => (a.Finished || '9').localeCompare(b.Finished || '9'));
+}
+function finishedReads(id) { return readsFor(id).filter(r => r.Finished); }
+function lastDate(b) { const r = readsFor(b.BookID); return r.length ? (r[r.length - 1].Finished || r[r.length - 1].Started || '') : ''; }
+function keyOf(t) { return String(t || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ' ').replace(/^(the|a|an) /, '').replace(/\s+/g, ' ').trim(); }
+function findLocal(doc) {
+  return data.books.find(b => (doc.olKey && b.OLKey === doc.olKey) || keyOf(b.Title) === keyOf(doc.title) || keyOf(String(b.Title).split(':')[0]) === keyOf(doc.title));
+}
+const visible = b => b.Status !== 'Not read';
+
+/* ======= render ======= */
+function render() {
+  renderStats(); renderBanners(); renderGrid();
+}
+
+function renderStats() {
+  const year = String(new Date().getFullYear());
+  const fin = data.reads.filter(r => r.Finished);
+  const thisYear = new Set(fin.filter(r => r.Finished.startsWith(year)).map(r => r.BookID)).size;
+  const total = data.books.filter(b => visible(b) && finishedReads(b.BookID).length).length;
+  const rereads = data.books.filter(b => finishedReads(b.BookID).length > 1).length;
+  const authors = {};
+  data.books.filter(b => visible(b) && b.Type !== 'Nonfiction' && finishedReads(b.BookID).length)
+    .forEach(b => { if (b.Author) authors[b.Author] = (authors[b.Author] || 0) + finishedReads(b.BookID).length; });
+  const top = Object.entries(authors).sort((a, b) => b[1] - a[1])[0];
+  const s = $('#stats'); s.replaceChildren(
+    h('div', { class: 'stat' }, h('b', {}, thisYear), h('small', {}, `books in ${year}`)),
+    h('div', { class: 'stat' }, h('b', {}, total), h('small', {}, 'books total')),
+    h('div', { class: 'stat' }, h('b', {}, rereads), h('small', {}, 'read again')),
+    top ? h('div', { class: 'stat' }, h('b', { style: 'font-size:18px;padding-top:4px' }, top[0]), h('small', {}, 'top author')) : null
+  );
+}
+
+function renderBanners() {
+  const box = $('#banners'); box.replaceChildren();
+  if (data.inbox.length) {
+    const n = data.inbox.length;
+    box.append(h('button', { class: 'banner', onclick: () => openInbox(0) },
+      '📱', h('span', {}, h('b', {}, `${n} ${n > 1 ? 'texts need' : 'text needs'} a cover. `), 'Pick the right book.'),
+      h('span', { class: 'go' }, 'Fix →')));
+  }
+  const unrated = data.reads.filter(r => r.Flag && r.Flag.startsWith('Checked out') && !r.Stars);
+  if (unrated.length) {
+    box.append(h('button', { class: 'banner', onclick: () => openRater() },
+      '⭐', h('span', {}, h('b', {}, `${unrated.length} library books to rate. `), 'Quick: stars, or "didn\'t read it."'),
+      h('span', { class: 'go' }, 'Rate →')));
+  }
+}
+
+function renderGrid() {
+  const g = $('#grid');
+  let books = data.books.filter(visible);
+  if (view === 'read') books = books.filter(b => finishedReads(b.BookID).length && b.Status !== 'Reading');
+  if (view === 'reading') books = books.filter(b => b.Status === 'Reading');
+  if (view === 'want') books = books.filter(b => b.Status === 'Want');
+  const cmp = {
+    recent: (a, b) => lastDate(b).localeCompare(lastDate(a)),
+    stars: (a, b) => (Number(b.Stars) || 0) - (Number(a.Stars) || 0) || lastDate(b).localeCompare(lastDate(a)),
+    most: (a, b) => finishedReads(b.BookID).length - finishedReads(a.BookID).length || lastDate(b).localeCompare(lastDate(a)),
+    az: (a, b) => keyOf(a.Title).localeCompare(keyOf(b.Title))
+  }[sort];
+  books.sort(cmp);
+  if (!books.length) {
+    g.replaceChildren(h('div', { class: 'empty' }, view === 'want' ? 'Nothing on the list yet. Search a book and tap "Want to read."' : 'Nothing here yet.'));
+    return;
+  }
+  g.replaceChildren(...books.map(b => {
+    const n = finishedReads(b.BookID).length;
+    return h('button', { class: 'book', onclick: () => openBook(b.BookID) },
+      h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author), n > 1 ? h('span', { class: 'badge' }, `×${n}`) : null),
+      h('div', { class: 't' }, b.Title),
+      h('div', { class: 's' }, b.Stars ? '★'.repeat(b.Stars) : ''));
+  }));
+}
+
+const PALETTE = ['#7a3b2e', '#2e5e4e', '#3d4f7a', '#6b4f8a', '#8a6a2e', '#2e6a7a', '#7a2e55', '#4f6b2e'];
+function coverEl(url, title, author) {
+  const ph = () => {
+    let hsh = 0; for (const c of String(title)) hsh = (hsh * 31 + c.charCodeAt(0)) >>> 0;
+    return h('div', { class: 'ph', style: `background:${PALETTE[hsh % PALETTE.length]}` }, h('span', {}, title), h('small', {}, author || ''));
+  };
+  if (!url) return ph();
+  const img = h('img', { src: url, alt: '', loading: 'lazy' });
+  img.onerror = () => img.replaceWith(ph());
+  img.onload = () => { if (img.naturalWidth < 5) img.replaceWith(ph()); };
+  return img;
+}
+
+/* ======= search (Open Library, straight from the browser) ======= */
+let searchTimer, searchSeq = 0;
+function onSearch() {
+  clearTimeout(searchTimer);
+  const q = $('#q').value.trim();
+  if (q.length < 2) { $('#results').classList.add('hidden'); return; }
+  searchTimer = setTimeout(() => runSearch(q), 300);
+}
+async function runSearch(q) {
+  const seq = ++searchSeq;
+  const box = $('#results');
+  box.classList.remove('hidden'); box.replaceChildren(h('div', { class: 'spin' }));
+  // books already on his shelf come first: rereads are one tap
+  const k = keyOf(q);
+  const mine = data.books.filter(b => visible(b) && keyOf(b.Title).includes(k)).slice(0, 3)
+    .map(b => ({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL, olKey: b.OLKey, mine: true }));
+  let docs = [];
+  try {
+    const url = `${OL}/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,cover_i,number_of_pages_median,subject,first_publish_year`;
+    const res = await fetch(url);
+    docs = ((await res.json()).docs || []).map(d => ({
+      olKey: d.key, title: d.title, author: (d.author_name || [])[0] || '',
+      cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '',
+      pages: d.number_of_pages_median || '', subjects: (d.subject || []).slice(0, 8), year: d.first_publish_year || ''
+    }));
+  } catch (e) {}
+  if (seq !== searchSeq) return;
+  const seen = new Set(mine.map(m => m.olKey).filter(Boolean));
+  const all = [...mine, ...docs.filter(d => !seen.has(d.olKey) && !mine.some(m => keyOf(m.title) === keyOf(d.title)))];
+  if (!all.length) { box.replaceChildren(h('div', { class: 'empty' }, 'No matches. Try fewer words or the author\'s last name.')); return; }
+  box.replaceChildren(...all.map(d => h('button', { class: 'result', onclick: () => pick(d) },
+    d.cover ? h('img', { src: d.cover.replace('-M.jpg', '-S.jpg'), alt: '' }) : h('div', { class: 'ph', style: 'background:var(--ink3);font-size:9px;padding:4px' }, ''),
+    h('span', {}, h('b', {}, d.title, d.mine ? h('span', { class: 'tag' }, 'on your shelf') : null),
+      h('small', {}, [d.author, d.year].filter(Boolean).join(' · '))))));
+}
+function pick(doc) {
+  $('#results').classList.add('hidden');
+  if (pendingInbox) { const item = pendingInbox; pendingInbox = null; resolveInbox(item, doc); return; }
+  openLog(doc);
+}
+
+/* ======= modals ======= */
+function modal(...content) {
+  const m = $('#modal');
+  const close = () => m.replaceChildren();
+  const scrim = h('div', { class: 'scrim', onclick: e => { if (e.target === scrim) close(); } }, h('div', { class: 'sheet' }, ...content));
+  m.replaceChildren(scrim);
+  return close;
+}
+function starPicker(initial, onChange, small) {
+  let val = Number(initial) || 0;
+  const wrap = h('div', { class: 'stars' + (small ? ' small' : '') });
+  const draw = () => [...wrap.children].forEach((b, i) => b.classList.toggle('on', i < val));
+  for (let i = 1; i <= 5; i++) wrap.append(h('button', { 'aria-label': `${i} stars`, onclick: () => { val = val === i ? 0 : i; draw(); onChange(val); } }, '★'));
+  draw();
+  return wrap;
+}
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const nice = s => s ? new Date(s + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+
+function openLog(doc, presetStatus) {
+  const local = doc.bookId ? data.books.find(b => b.BookID === doc.bookId) : findLocal(doc);
+  const prior = local ? finishedReads(local.BookID).length : 0;
+  let status = presetStatus || 'Finished', stars = 0;
+  const note = h('textarea', { placeholder: 'Anything you want to remember? (optional)' });
+  const date = h('input', { type: 'date', value: today(), max: today() });
+  const dateWrap = h('div', {}, h('div', { class: 'label' }, 'Finished on'), date);
+  const starWrap = h('div', {}, h('div', { class: 'label' }, 'Stars'), starPicker(0, v => stars = v));
+  const seg = h('div', { class: 'seg' });
+  const opts = [['Finished', 'Finished'], ['Reading', 'Reading'], ['Quit', 'Quit it'], ['Want', 'Want to read']];
+  const drawSeg = () => {
+    [...seg.children].forEach((b, i) => b.classList.toggle('on', opts[i][0] === status));
+    dateWrap.classList.toggle('hidden', status !== 'Finished' && status !== 'Quit');
+    starWrap.classList.toggle('hidden', status === 'Want' || status === 'Reading');
+  };
+  opts.forEach(([v, label]) => seg.append(h('button', { onclick: () => { status = v; drawSeg(); } }, label)));
+  const save = h('button', { class: 'primary', onclick: async () => {
+    save.disabled = true; save.textContent = 'Saving…';
+    try {
+      const book = local ? { bookId: local.BookID, title: local.Title, author: local.Author, cover: doc.cover, olKey: doc.olKey, subjects: doc.subjects, pages: doc.pages }
+                         : { title: doc.title, author: doc.author, cover: doc.cover, olKey: doc.olKey, subjects: doc.subjects, pages: doc.pages };
+      const out = await api('log', { book, status, stars: stars || '', note: note.value.trim(), finished: date.value });
+      close(); $('#q').value = '';
+      toast(status === 'Want' ? 'Added to your list' : status === 'Reading' ? 'Marked as reading' :
+        out.timesRead > 1 ? `Logged! That's read #${out.timesRead}.` : 'Logged!');
+      await load();
+    } catch (e) { toast(e.message); save.disabled = false; save.textContent = 'Save'; }
+  } }, 'Save');
+  const close = modal(
+    h('div', { class: 'top' },
+      h('div', { class: 'cover' }, coverEl(doc.cover || (local && local.CoverURL), doc.title, doc.author)),
+      h('div', {}, h('h3', {}, doc.title), h('div', { class: 'by' }, doc.author || ''),
+        prior ? h('div', { class: 'note' }, `You've read this ${prior === 1 ? 'once' : prior + ' times'}. This will be read #${prior + 1}.`) : null),
+      h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
+    h('div', { class: 'label' }, 'This book is'), seg, starWrap, dateWrap,
+    h('div', { class: 'label' }, 'Note'), note, save);
+  drawSeg();
+}
+
+function openBook(id) {
+  const b = data.books.find(x => x.BookID === id);
+  const reads = readsFor(id);
+  const fin = reads.filter(r => r.Finished);
+  const close = modal(
+    h('div', { class: 'top' },
+      h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author)),
+      h('div', {}, h('h3', {}, b.Title), h('div', { class: 'by' }, b.Author),
+        b.Series ? h('div', { class: 'by' }, `${b.Series}${b.SeriesNum !== '' ? ' #' + b.SeriesNum : ''}`) : null,
+        b.Stars ? h('div', { style: 'color:var(--gold);font-size:20px;margin-top:6px' }, '★'.repeat(b.Stars)) : null),
+      h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
+    h('div', { class: 'facts' },
+      h('div', {}, h('b', {}, fin.length), h('small', {}, fin.length === 1 ? 'time read' : 'times read')),
+      fin.length ? h('div', {}, h('b', {}, nice(fin[0].Finished)), h('small', {}, 'first read')) : null,
+      fin.length > 1 ? h('div', {}, h('b', {}, nice(fin[fin.length - 1].Finished)), h('small', {}, 'last read')) : null),
+    reads.length ? h('div', { class: 'label' }, 'Every time you read it') : null,
+    h('div', { class: 'reads' }, ...reads.slice().reverse().map(r => h('div', { class: 'read' },
+      h('div', { class: 'd' }, r.Finished ? nice(r.Finished) : (r.Flag === 'Quit partway' ? 'Quit' : 'Reading now')),
+      h('div', { class: 'n' }, r.Note || (r.Via === 'PINES' ? 'From the library' : '')),
+      starPicker(r.Stars, async v => { try { await api('rate', { readId: r.ReadID, stars: v || '' }); await load(); } catch (e) { toast(e.message); } }, true)))),
+    h('div', { class: 'row' },
+      h('button', { class: 'ghost', onclick: () => { close(); openLog({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL, olKey: b.OLKey }); } }, '📖 Read it again'),
+      b.Status === 'Reading' ? h('button', { class: 'ghost', onclick: () => { close(); openLog({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL }, 'Finished'); } }, '✅ I finished it') : null));
+}
+
+/* rate imported library books one at a time */
+function openRater() {
+  const queue = data.reads.filter(r => r.Flag && r.Flag.startsWith('Checked out') && !r.Stars)
+    .sort((a, b) => (b.Finished || '').localeCompare(a.Finished || ''));
+  let i = 0, close = () => {};
+  const next = () => {
+    if (i >= queue.length) { close(); toast('All caught up!'); load(); return; }
+    const r = queue[i], b = data.books.find(x => x.BookID === r.BookID) || {};
+    const act = async (fn) => { try { await fn(); } catch (e) { toast(e.message); } i++; next(); };
+    close = modal(
+      h('div', { class: 'top' },
+        h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author)),
+        h('div', {}, h('h3', {}, b.Title), h('div', { class: 'by' }, b.Author),
+          h('div', { class: 'by' }, `Library checkout, ${nice(r.Finished || r.Started)}`),
+          h('div', { class: 'by', style: 'margin-top:8px' }, `${i + 1} of ${queue.length}`)),
+        h('button', { class: 'x', onclick: () => { close(); load(); }, 'aria-label': 'Close' }, '×')),
+      h('div', { class: 'label' }, 'How was it?'),
+      starPicker(0, v => { if (v) act(() => api('rate', { readId: r.ReadID, stars: v })); }),
+      h('div', { class: 'row' },
+        h('button', { class: 'ghost', onclick: () => act(() => api('notMine', { readId: r.ReadID })) }, "Didn't read it"),
+        h('button', { class: 'ghost', onclick: () => { i++; next(); } }, 'Skip for now')));
+  };
+  next();
+}
+
+/* texts from the watch that need the right book picked */
+function openInbox(idx) {
+  const item = data.inbox[idx];
+  if (!item) return;
+  const close = modal(
+    h('div', { class: 'top' }, h('div', {}, h('h3', {}, 'You texted:'), h('div', { class: 'note' }, `"${item.Raw}"`)),
+      h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
+    h('div', { class: 'row' },
+      h('button', { class: 'primary', style: 'margin-top:0', onclick: () => {
+        close(); pendingInbox = item; $('#q').value = item.Title; $('#q').focus(); runSearch(item.Title);
+        toast('Tap the right book');
+      } }, 'Find the book'),
+      h('button', { class: 'ghost', onclick: async () => { close(); try { await api('dismissInbox', { inboxId: item.InboxID }); await load(); } catch (e) { toast(e.message); } } }, 'Never mind')));
+}
+async function resolveInbox(item, doc) {
+  const local = doc.bookId ? { bookId: doc.bookId } : {};
+  try {
+    await api('resolveInbox', { inboxId: item.InboxID, book: { ...local, title: doc.title, author: doc.author, cover: doc.cover, olKey: doc.olKey, subjects: doc.subjects, pages: doc.pages } });
+    $('#q').value = ''; toast('Logged!'); await load();
+  } catch (e) { toast(e.message); }
+}
+
+function toast(msg) {
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ======= wire up ======= */
+buildPad();
+$('#q').addEventListener('input', onSearch);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Escape') { $('#q').value = ''; $('#results').classList.add('hidden'); pendingInbox = null; } });
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
+  view = b.dataset.view; document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); });
+document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
+  sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); });
+
+if (pin) { $('#app').classList.remove('hidden'); load(); } else showPin();
+</script>
+</body>
+</html>
