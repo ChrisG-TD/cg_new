@@ -66,6 +66,10 @@
   .result:hover, .result:focus { background: var(--ink3); }
   .result img, .result .ph { width: 44px; height: 66px; border-radius: 4px; object-fit: cover; flex: none; }
   .result b { display: block; }
+  .result .mini { width: 44px; height: 66px; flex: none; border-radius: 4px; overflow: hidden; }
+  .result .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .result .mini .ph { font-size: 7px; padding: 3px; }
+  .result .mini .ph small { display: none; }
   .result small { color: var(--muted); }
   .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--moss); color: var(--ink); font-weight: 700; margin-left: 6px; }
 
@@ -587,11 +591,18 @@ async function lookupCover(title, author) {
   if (k in coverCache) return coverCache[k];
   let doc = null;
   try {
+    if (olBlocked) throw new Error('skip');
     const r = await fetch(`${OL}/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=1&fields=key,title,author_name,cover_i,number_of_pages_median,subject`);
     const d = ((await r.json()).docs || [])[0];
     if (d) doc = { olKey: d.key, author: (d.author_name || [])[0] || author, pages: d.number_of_pages_median || '', subjects: (d.subject || []).slice(0, 8),
       cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '' };
-  } catch (e) { return null; }
+  } catch (e) {
+    try {
+      const r = await gbSearch(`intitle:${String(title).split(':')[0]}` + (author ? ` inauthor:${String(author).split(' ').pop()}` : ''), 3);
+      const g = r.find(x => x.cover) || r[0];
+      if (g) doc = { olKey: '', author: g.author || author, pages: g.pages, subjects: g.subjects, cover: g.cover };
+    } catch (e2) { return null; }
+  }
   coverCache[k] = doc; store.set('shelfCovers', JSON.stringify(coverCache));
   return doc;
 }
@@ -744,17 +755,76 @@ async function addWant(e, g, btn, focus) {
   } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = '＋ Want to read'; }
 }
 
+/* ======= Google Books backup (covers + search) for devices that block Open Library ======= */
+let olBlocked = store.get('shelfOLBlocked') === '1';
+let olFails = 0, olOK = 0;
+function noteOL(ok) {
+  if (ok) { olOK++; return; }
+  olFails++;
+  if (!olBlocked && olFails >= 3 && olOK === 0) { olBlocked = true; store.set('shelfOLBlocked', '1'); }
+}
+let jsonpSeq = 0;
+function jsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cb = '__gb' + Date.now().toString(36) + (jsonpSeq++);
+    const el = document.createElement('script');
+    const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 15000);
+    function done() { clearTimeout(timer); delete window[cb]; el.remove(); }
+    window[cb] = d => { done(); resolve(d); };
+    el.onerror = () => { done(); reject(new Error('blocked')); };
+    el.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.append(el);
+  });
+}
+const gbCover = vi => { const l = vi.imageLinks || {}; const u = l.thumbnail || l.smallThumbnail || ''; return u.replace(/^http:/, 'https:').replace('&edge=curl', ''); };
+const gbDoc = it => { const vi = it.volumeInfo || {}; return {
+  olKey: '', title: vi.title || '', author: (vi.authors || [])[0] || '', cover: gbCover(vi), pages: vi.pageCount || '',
+  subjects: (vi.categories || []).slice(0, 8), year: (vi.publishedDate || '').slice(0, 4) }; };
+async function gbSearch(q, n = 8) {
+  const d = await jsonp(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=${n}&printType=books&orderBy=relevance`);
+  return (d.items || []).map(gbDoc).filter(x => x.title);
+}
+const gCovers = (() => { try { return JSON.parse(store.get('shelfGCovers') || '{}'); } catch (e) { return {}; } })();
+const gQueue = []; let gActive = 0;
+function gCover(title, author) {
+  const k = keyOf(title) + '|' + normA(author);
+  if (k in gCovers) return Promise.resolve(gCovers[k]);
+  return new Promise(resolve => { gQueue.push({ k, title, author, resolve }); pumpG(); });
+}
+function pumpG() {
+  while (gActive < 3 && gQueue.length) {
+    const job = gQueue.shift(); gActive++;
+    const q = `intitle:${String(job.title).split(':')[0]}` + (job.author ? ` inauthor:${String(job.author).split(' ').pop()}` : '');
+    gbSearch(q, 3).then(r => { const hit = r.find(x => x.cover); gCovers[job.k] = hit ? hit.cover : ''; store.set('shelfGCovers', JSON.stringify(gCovers)); job.resolve(gCovers[job.k]); })
+      .catch(() => job.resolve(''))
+      .finally(() => { gActive--; pumpG(); });
+  }
+}
+
 const PALETTE = ['#7a3b2e', '#2e5e4e', '#3d4f7a', '#6b4f8a', '#8a6a2e', '#2e6a7a', '#7a2e55', '#4f6b2e'];
 function coverEl(url, title, author) {
   const ph = () => {
     let hsh = 0; for (const c of String(title)) hsh = (hsh * 31 + c.charCodeAt(0)) >>> 0;
     return h('div', { class: 'ph', style: `background:${PALETTE[hsh % PALETTE.length]}` }, h('span', {}, title), h('small', {}, author || ''));
   };
-  if (!url) return ph();
-  const img = h('img', { src: url, alt: '', loading: 'lazy' });
-  img.onerror = () => img.replaceWith(ph());
-  img.onload = () => { if (img.naturalWidth < 5) img.replaceWith(ph()); };
-  return img;
+  const isOL = u => /openlibrary\.org/.test(u || '');
+  const holder = h('div', { style: 'width:100%;height:100%;position:relative' }, ph());
+  const tryGoogle = () => gCover(title, author).then(g => { if (g) show(g, false); });
+  function show(u, fromOL) {
+    // attached but invisible until it loads, so lazy loading still works
+    const img = h('img', { src: u, alt: '', loading: 'lazy', style: 'position:absolute;inset:0;opacity:0' });
+    img.onerror = () => { img.remove(); if (fromOL) { noteOL(false); tryGoogle(); } };
+    img.onload = () => {
+      if (img.naturalWidth < 5) { img.remove(); if (fromOL) tryGoogle(); return; }
+      if (fromOL) noteOL(true);
+      img.removeAttribute('style');
+      holder.replaceChildren(img);
+    };
+    holder.append(img);
+  }
+  if (url && !(isOL(url) && olBlocked)) show(url, isOL(url));
+  else if (url || title) tryGoogle();
+  return holder;
 }
 
 /* ======= search (Open Library, straight from the browser) ======= */
@@ -775,6 +845,7 @@ async function runSearch(q) {
     .map(b => ({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL, olKey: b.OLKey, mine: true }));
   let docs = [];
   try {
+    if (olBlocked) throw new Error('skip');
     const url = `${OL}/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,cover_i,number_of_pages_median,subject,first_publish_year`;
     const res = await fetch(url);
     docs = ((await res.json()).docs || []).map(d => ({
@@ -782,13 +853,15 @@ async function runSearch(q) {
       cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '',
       pages: d.number_of_pages_median || '', subjects: (d.subject || []).slice(0, 8), year: d.first_publish_year || ''
     }));
-  } catch (e) {}
+  } catch (e) {
+    try { docs = await gbSearch(q); } catch (e2) {}
+  }
   if (seq !== searchSeq) return;
   const seen = new Set(mine.map(m => m.olKey).filter(Boolean));
   const all = [...mine, ...docs.filter(d => !seen.has(d.olKey) && !mine.some(m => keyOf(m.title) === keyOf(d.title)))];
   if (!all.length) { box.replaceChildren(h('div', { class: 'empty' }, 'No matches. Try fewer words or the author\'s last name.')); return; }
   box.replaceChildren(...all.map(d => h('button', { class: 'result', onclick: () => pick(d) },
-    d.cover ? h('img', { src: d.cover.replace('-M.jpg', '-S.jpg'), alt: '' }) : h('div', { class: 'ph', style: 'background:var(--ink3);font-size:9px;padding:4px' }, ''),
+    h('div', { class: 'mini' }, coverEl(d.cover, d.title, d.author)),
     h('span', {}, h('b', {}, d.title, d.mine ? h('span', { class: 'tag' }, 'on your shelf') : null),
       h('small', {}, [d.author, d.year].filter(Boolean).join(' · '))))));
 }
