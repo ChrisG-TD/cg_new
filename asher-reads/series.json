@@ -1,0 +1,1602 @@
+{
+ "updated": "2026-12-11",
+ "guides": [
+  {
+   "id": "riordan",
+   "name": "The Riordanverse",
+   "author": "Rick Riordan",
+   "match": [
+    "Rick Riordan"
+   ],
+   "intro": "Start with Percy Jackson. After that the order matters, because each new series spoils the end of the one before it.",
+   "sections": [
+    {
+     "name": "Percy Jackson and the Olympians",
+     "books": [
+      {
+       "t": "The Lightning Thief",
+       "y": 2005,
+       "n": "Start here."
+      },
+      {
+       "t": "The Sea of Monsters",
+       "y": 2006
+      },
+      {
+       "t": "The Titan's Curse",
+       "y": 2007
+      },
+      {
+       "t": "The Battle of the Labyrinth",
+       "y": 2008
+      },
+      {
+       "t": "The Last Olympian",
+       "y": 2009
+      }
+     ]
+    },
+    {
+     "name": "Camp Half-Blood",
+     "books": [
+      {
+       "t": "The Wild Zone",
+       "y": 2026,
+       "n": "Set between The Lightning Thief and The Sea of Monsters. Fine any time after book 1."
+      },
+      {
+       "t": "The Rite of Aphrodite",
+       "y": 2027,
+       "up": "Mar 30, 2027"
+      },
+      {
+       "t": "Camp Half-Blood #3 (with Jade Adia)",
+       "up": "Title not announced"
+      },
+      {
+       "t": "Camp Half-Blood #4 (with Pablo Cartaya)",
+       "up": "Title not announced"
+      }
+     ],
+     "note": "New side series by Riordan and co-authors, set at camp while Percy is away.",
+     "side": true
+    },
+    {
+     "name": "The Kane Chronicles",
+     "books": [
+      {
+       "t": "The Red Pyramid",
+       "y": 2010,
+       "n": "After Percy Jackson. Egyptian gods, new characters."
+      },
+      {
+       "t": "The Throne of Fire",
+       "y": 2011
+      },
+      {
+       "t": "The Serpent's Shadow",
+       "y": 2012
+      }
+     ],
+     "note": "Can be read alongside Heroes of Olympus."
+    },
+    {
+     "name": "The Heroes of Olympus",
+     "books": [
+      {
+       "t": "The Lost Hero",
+       "y": 2010,
+       "n": "After The Last Olympian. It spoils how Percy Jackson ends."
+      },
+      {
+       "t": "The Son of Neptune",
+       "y": 2011
+      },
+      {
+       "t": "The Mark of Athena",
+       "y": 2012
+      },
+      {
+       "t": "The House of Hades",
+       "y": 2013
+      },
+      {
+       "t": "The Blood of Olympus",
+       "y": 2014
+      }
+     ]
+    },
+    {
+     "name": "Crossover",
+     "books": [
+      {
+       "t": "Demigods & Magicians",
+       "y": 2016,
+       "n": "After The Serpent's Shadow and The Blood of Olympus. Percy and Annabeth meet the Kanes.",
+       "aka": [
+        "Demigods and Magicians"
+       ]
+      }
+     ],
+     "side": true
+    },
+    {
+     "name": "Magnus Chase and the Gods of Asgard",
+     "books": [
+      {
+       "t": "The Sword of Summer",
+       "y": 2015,
+       "n": "After Heroes of Olympus. Norse gods; Magnus is Annabeth's cousin."
+      },
+      {
+       "t": "The Hammer of Thor",
+       "y": 2016
+      },
+      {
+       "t": "The Ship of the Dead",
+       "y": 2017
+      }
+     ]
+    },
+    {
+     "name": "The Trials of Apollo",
+     "books": [
+      {
+       "t": "The Hidden Oracle",
+       "y": 2016,
+       "n": "After Heroes of Olympus and Magnus Chase."
+      },
+      {
+       "t": "The Dark Prophecy",
+       "y": 2017
+      },
+      {
+       "t": "The Burning Maze",
+       "y": 2018
+      },
+      {
+       "t": "The Tyrant's Tomb",
+       "y": 2019
+      },
+      {
+       "t": "The Tower of Nero",
+       "y": 2020
+      }
+     ]
+    },
+    {
+     "name": "Nico di Angelo Adventures",
+     "books": [
+      {
+       "t": "The Sun and the Star",
+       "y": 2023,
+       "n": "After Trials of Apollo. Nico and Will."
+      },
+      {
+       "t": "The Court of the Dead",
+       "y": 2025
+      }
+     ]
+    },
+    {
+     "name": "Percy's senior year",
+     "books": [
+      {
+       "t": "The Chalice of the Gods",
+       "y": 2023,
+       "n": "Percy Jackson #6. Best after Trials of Apollo."
+      },
+      {
+       "t": "Wrath of the Triple Goddess",
+       "y": 2024,
+       "n": "Percy Jackson #7."
+      }
+     ]
+    },
+    {
+     "name": "Extras",
+     "books": [
+      {
+       "t": "Percy Jackson's Greek Gods",
+       "y": 2014,
+       "n": "Any time. Percy retells the myths."
+      },
+      {
+       "t": "Percy Jackson's Greek Heroes",
+       "y": 2015
+      },
+      {
+       "t": "Daughter of the Deep",
+       "y": 2021,
+       "n": "Standalone, any time. Sci-fi, not mythology."
+      }
+     ],
+     "side": true
+    }
+   ]
+  },
+  {
+   "id": "drizzt",
+   "name": "The Legend of Drizzt",
+   "author": "R. A. Salvatore",
+   "match": [
+    "R. A. Salvatore",
+    "R.A. Salvatore",
+    "RA Salvatore"
+   ],
+   "intro": "Story order starts with Homeland. Salvatore wrote The Crystal Shard first, so starting there works too. Collected editions he read count for each book inside.",
+   "sections": [
+    {
+     "name": "The Dark Elf Trilogy",
+     "books": [
+      {
+       "t": "Homeland",
+       "y": 1990,
+       "n": "Start here. Drizzt grows up in Menzoberranzan.",
+       "aka": [
+        "The Dark Elf Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book 1",
+        "Legend of Drizzt 25th Anniversary Edition"
+       ]
+      },
+      {
+       "t": "Exile",
+       "y": 1990,
+       "aka": [
+        "The Dark Elf Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book 1",
+        "Legend of Drizzt 25th Anniversary Edition"
+       ]
+      },
+      {
+       "t": "Sojourn",
+       "y": 1991,
+       "aka": [
+        "The Dark Elf Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book 1",
+        "Legend of Drizzt 25th Anniversary Edition"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Icewind Dale Trilogy",
+     "books": [
+      {
+       "t": "The Crystal Shard",
+       "y": 1988,
+       "n": "The first one Salvatore wrote. Meet Bruenor, Wulfgar, Regis and Catti-brie.",
+       "aka": [
+        "The Icewind Dale Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book II",
+        "The Legend of Drizzt Collector's Edition. Book 2"
+       ]
+      },
+      {
+       "t": "Streams of Silver",
+       "y": 1989,
+       "aka": [
+        "The Icewind Dale Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book II",
+        "The Legend of Drizzt Collector's Edition. Book 2"
+       ]
+      },
+      {
+       "t": "The Halfling's Gem",
+       "y": 1990,
+       "aka": [
+        "The Icewind Dale Trilogy",
+        "The Legend of Drizzt Collector's Edition. Book II",
+        "The Legend of Drizzt Collector's Edition. Book 2"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Cleric Quintet",
+     "books": [
+      {
+       "t": "Canticle",
+       "y": 1991,
+       "n": "Side series. Read any time after Icewind Dale; Cadderly shows up later in Drizzt's story.",
+       "aka": [
+        "The Cleric Quintet",
+        "The Cleric Quintet Collector's Edition"
+       ]
+      },
+      {
+       "t": "In Sylvan Shadows",
+       "y": 1992,
+       "aka": [
+        "The Cleric Quintet",
+        "The Cleric Quintet Collector's Edition"
+       ]
+      },
+      {
+       "t": "Night Masks",
+       "y": 1992,
+       "aka": [
+        "The Cleric Quintet",
+        "The Cleric Quintet Collector's Edition"
+       ]
+      },
+      {
+       "t": "The Fallen Fortress",
+       "y": 1993,
+       "aka": [
+        "The Cleric Quintet",
+        "The Cleric Quintet Collector's Edition"
+       ]
+      },
+      {
+       "t": "The Chaos Curse",
+       "y": 1994,
+       "aka": [
+        "The Cleric Quintet",
+        "The Cleric Quintet Collector's Edition"
+       ]
+      }
+     ],
+     "side": true
+    },
+    {
+     "name": "Legacy of the Drow",
+     "books": [
+      {
+       "t": "The Legacy",
+       "y": 1992,
+       "aka": [
+        "Legacy of the Drow",
+        "Legacy of the Drow Collector's Edition"
+       ]
+      },
+      {
+       "t": "Starless Night",
+       "y": 1993,
+       "aka": [
+        "Legacy of the Drow",
+        "Legacy of the Drow Collector's Edition"
+       ]
+      },
+      {
+       "t": "Siege of Darkness",
+       "y": 1994,
+       "aka": [
+        "Legacy of the Drow",
+        "Legacy of the Drow Collector's Edition"
+       ]
+      },
+      {
+       "t": "Passage to Dawn",
+       "y": 1996,
+       "aka": [
+        "Legacy of the Drow",
+        "Legacy of the Drow Collector's Edition"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Paths of Darkness",
+     "books": [
+      {
+       "t": "The Silent Blade",
+       "y": 1998,
+       "aka": [
+        "Paths of Darkness",
+        "Paths of Darkness Collector's Edition"
+       ]
+      },
+      {
+       "t": "The Spine of the World",
+       "y": 1999,
+       "aka": [
+        "Paths of Darkness",
+        "Paths of Darkness Collector's Edition"
+       ]
+      },
+      {
+       "t": "Sea of Swords",
+       "y": 2001,
+       "aka": [
+        "Paths of Darkness",
+        "Paths of Darkness Collector's Edition"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Sellswords",
+     "books": [
+      {
+       "t": "Servant of the Shard",
+       "y": 2000,
+       "n": "Entreri and Jarlaxle's side story. Optional but worth it.",
+       "aka": [
+        "Paths of Darkness",
+        "Paths of Darkness Collector's Edition"
+       ]
+      },
+      {
+       "t": "Promise of the Witch-King",
+       "y": 2005
+      },
+      {
+       "t": "Road of the Patriarch",
+       "y": 2006
+      }
+     ],
+     "side": true
+    },
+    {
+     "name": "The Hunter's Blades",
+     "books": [
+      {
+       "t": "The Thousand Orcs",
+       "y": 2002
+      },
+      {
+       "t": "The Lone Drow",
+       "y": 2003
+      },
+      {
+       "t": "The Two Swords",
+       "y": 2004
+      }
+     ]
+    },
+    {
+     "name": "Transitions",
+     "books": [
+      {
+       "t": "The Orc King",
+       "y": 2007
+      },
+      {
+       "t": "The Pirate King",
+       "y": 2008
+      },
+      {
+       "t": "The Ghost King",
+       "y": 2009
+      }
+     ]
+    },
+    {
+     "name": "The Stone of Tymora",
+     "books": [
+      {
+       "t": "The Stowaway",
+       "y": 2008,
+       "n": "Side trilogy written with Geno Salvatore. Fits around Transitions."
+      },
+      {
+       "t": "The Shadowmask",
+       "y": 2009
+      },
+      {
+       "t": "The Sentinels",
+       "y": 2010
+      }
+     ],
+     "side": true
+    },
+    {
+     "name": "Neverwinter",
+     "books": [
+      {
+       "t": "Gauntlgrym",
+       "y": 2010,
+       "n": "Jumps ahead about a hundred years. Big changes."
+      },
+      {
+       "t": "Neverwinter",
+       "y": 2011
+      },
+      {
+       "t": "Charon's Claw",
+       "y": 2012
+      },
+      {
+       "t": "The Last Threshold",
+       "y": 2013
+      }
+     ]
+    },
+    {
+     "name": "The Sundering and Companions Codex",
+     "books": [
+      {
+       "t": "The Companions",
+       "y": 2013
+      },
+      {
+       "t": "Night of the Hunter",
+       "y": 2014
+      },
+      {
+       "t": "Rise of the King",
+       "y": 2014
+      },
+      {
+       "t": "Vengeance of the Iron Dwarf",
+       "y": 2015
+      }
+     ]
+    },
+    {
+     "name": "Homecoming",
+     "books": [
+      {
+       "t": "Archmage",
+       "y": 2015
+      },
+      {
+       "t": "Maestro",
+       "y": 2016
+      },
+      {
+       "t": "Hero",
+       "y": 2016
+      }
+     ]
+    },
+    {
+     "name": "Generations",
+     "books": [
+      {
+       "t": "Timeless",
+       "y": 2018
+      },
+      {
+       "t": "Boundless",
+       "y": 2019
+      },
+      {
+       "t": "Relentless",
+       "y": 2020
+      }
+     ]
+    },
+    {
+     "name": "The Way of the Drow",
+     "books": [
+      {
+       "t": "Starlight Enclave",
+       "y": 2021
+      },
+      {
+       "t": "Glacierheart",
+       "y": 2022
+      },
+      {
+       "t": "Lolth's Warrior",
+       "y": 2023
+      }
+     ]
+    },
+    {
+     "name": "Next generation",
+     "books": [
+      {
+       "t": "The Finest Edge of Twilight",
+       "y": 2025,
+       "n": "Drizzt's daughter Breezy. After Lolth's Warrior."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fablehaven",
+   "name": "Fablehaven and Dragonwatch",
+   "author": "Brandon Mull",
+   "match": [
+    "Brandon Mull"
+   ],
+   "intro": "Fablehaven first, then Dragonwatch, which picks up right after.",
+   "sections": [
+    {
+     "name": "Fablehaven",
+     "books": [
+      {
+       "t": "Fablehaven",
+       "y": 2006,
+       "n": "Start here."
+      },
+      {
+       "t": "Rise of the Evening Star",
+       "y": 2007
+      },
+      {
+       "t": "Grip of the Shadow Plague",
+       "y": 2008
+      },
+      {
+       "t": "Secrets of the Dragon Sanctuary",
+       "y": 2009
+      },
+      {
+       "t": "Keys to the Demon Prison",
+       "y": 2010
+      },
+      {
+       "t": "The Caretaker's Guide to Fablehaven",
+       "y": 2015,
+       "n": "Companion guide. Any time after the series."
+      }
+     ]
+    },
+    {
+     "name": "Dragonwatch",
+     "books": [
+      {
+       "t": "Dragonwatch",
+       "y": 2017,
+       "n": "After Keys to the Demon Prison."
+      },
+      {
+       "t": "Wrath of the Dragon King",
+       "y": 2018
+      },
+      {
+       "t": "Master of the Phantom Isle",
+       "y": 2019
+      },
+      {
+       "t": "Champion of the Titan Games",
+       "y": 2020
+      },
+      {
+       "t": "Legend of the Dragon Slayer",
+       "y": 2021,
+       "n": "Illustrated origin story. Read between books 4 and 5."
+      },
+      {
+       "t": "Return of the Dragon Slayers",
+       "y": 2021
+      },
+      {
+       "t": "The Adventurer's Guide to Dragonwatch",
+       "y": 2024,
+       "n": "Companion guide."
+      }
+     ]
+    },
+    {
+     "name": "More from this world",
+     "books": [
+      {
+       "t": "The Gorgon's Fury",
+       "n": "Tales of Newel and Doren, the satyrs."
+      },
+      {
+       "t": "Forbidden Mountain",
+       "y": 2026,
+       "n": "Guardians #1, a new series that digs into Fablehaven's hidden history."
+      }
+     ],
+     "side": true
+    }
+   ]
+  },
+  {
+   "id": "rangers",
+   "name": "Ranger's Apprentice",
+   "author": "John Flanagan",
+   "match": [
+    "John Flanagan"
+   ],
+   "intro": "Read the main series in order, then The Early Years and The Royal Ranger. Brotherband is a related series set in the same world.",
+   "sections": [
+    {
+     "name": "Ranger's Apprentice",
+     "books": [
+      {
+       "t": "The Ruins of Gorlan",
+       "y": 2004,
+       "n": "Start here."
+      },
+      {
+       "t": "The Burning Bridge",
+       "y": 2005
+      },
+      {
+       "t": "The Icebound Land",
+       "y": 2005
+      },
+      {
+       "t": "The Battle for Skandia",
+       "y": 2006
+      },
+      {
+       "t": "The Sorcerer of the North",
+       "y": 2006
+      },
+      {
+       "t": "The Siege of Macindaw",
+       "y": 2007
+      },
+      {
+       "t": "Erak's Ransom",
+       "y": 2007,
+       "n": "Takes place between books 4 and 5, but read it here."
+      },
+      {
+       "t": "The Kings of Clonmel",
+       "y": 2008
+      },
+      {
+       "t": "Halt's Peril",
+       "y": 2009
+      },
+      {
+       "t": "The Emperor of Nihon-Ja",
+       "y": 2010
+      },
+      {
+       "t": "The Lost Stories",
+       "y": 2011,
+       "n": "Short stories. Read after book 10."
+      }
+     ]
+    },
+    {
+     "name": "Ranger's Apprentice: The Early Years",
+     "books": [
+      {
+       "t": "The Tournament at Gorlan",
+       "y": 2015,
+       "n": "Prequel: young Halt and Crowley."
+      },
+      {
+       "t": "The Battle of Hackham Heath",
+       "y": 2016
+      }
+     ],
+     "side": true
+    },
+    {
+     "name": "The Royal Ranger",
+     "books": [
+      {
+       "t": "The Royal Ranger: A New Beginning",
+       "y": 2013,
+       "n": "Will trains Maddie.",
+       "aka": [
+        "The Royal Ranger"
+       ]
+      },
+      {
+       "t": "The Red Fox Clan",
+       "y": 2018
+      },
+      {
+       "t": "Duel at Araluen",
+       "y": 2019
+      },
+      {
+       "t": "The Missing Prince",
+       "y": 2020
+      },
+      {
+       "t": "Escape from Falaise",
+       "y": 2021
+      },
+      {
+       "t": "Arazan's Wolves",
+       "y": 2022
+      },
+      {
+       "t": "Ambush at Sorato",
+       "y": 2024
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wof",
+   "name": "Wings of Fire",
+   "author": "Tui T. Sutherland",
+   "match": [
+    "Tui T. Sutherland",
+    "Tui Sutherland"
+   ],
+   "intro": "Main books in order. The Legends books slot in where noted.",
+   "sections": [
+    {
+     "name": "The Dragonet Prophecy (books 1-5)",
+     "books": [
+      {
+       "t": "The Dragonet Prophecy",
+       "y": 2012,
+       "n": "Start here."
+      },
+      {
+       "t": "The Lost Heir",
+       "y": 2013
+      },
+      {
+       "t": "The Hidden Kingdom",
+       "y": 2013
+      },
+      {
+       "t": "The Dark Secret",
+       "y": 2013
+      },
+      {
+       "t": "The Brightest Night",
+       "y": 2014
+      }
+     ]
+    },
+    {
+     "name": "The Jade Mountain Prophecy (books 6-10)",
+     "books": [
+      {
+       "t": "Moon Rising",
+       "y": 2014
+      },
+      {
+       "t": "Winter Turning",
+       "y": 2015
+      },
+      {
+       "t": "Escaping Peril",
+       "y": 2015
+      },
+      {
+       "t": "Talons of Power",
+       "y": 2016
+      },
+      {
+       "t": "Darkness of Dragons",
+       "y": 2017
+      },
+      {
+       "t": "Darkstalker",
+       "y": 2016,
+       "n": "Legends prequel. Best after book 10."
+      }
+     ]
+    },
+    {
+     "name": "The Lost Continent Prophecy (books 11-15)",
+     "books": [
+      {
+       "t": "The Lost Continent",
+       "y": 2018
+      },
+      {
+       "t": "The Hive Queen",
+       "y": 2018
+      },
+      {
+       "t": "The Poison Jungle",
+       "y": 2019
+      },
+      {
+       "t": "Dragonslayer",
+       "y": 2020,
+       "n": "Legends: the humans' side. After book 13."
+      },
+      {
+       "t": "The Dangerous Gift",
+       "y": 2021
+      },
+      {
+       "t": "The Flames of Hope",
+       "y": 2022
+      }
+     ]
+    },
+    {
+     "name": "New arc",
+     "books": [
+      {
+       "t": "The Hybrid Prince",
+       "y": 2026,
+       "n": "Book 16."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kotlc",
+   "name": "Keeper of the Lost Cities",
+   "author": "Shannon Messenger",
+   "match": [
+    "Shannon Messenger"
+   ],
+   "intro": "Read in number order. The .5 books are big companion books with a short novel inside.",
+   "sections": [
+    {
+     "name": "Keeper of the Lost Cities",
+     "books": [
+      {
+       "t": "Keeper of the Lost Cities",
+       "y": 2012,
+       "n": "Start here."
+      },
+      {
+       "t": "Exile",
+       "y": 2013
+      },
+      {
+       "t": "Everblaze",
+       "y": 2014
+      },
+      {
+       "t": "Neverseen",
+       "y": 2015
+      },
+      {
+       "t": "Lodestar",
+       "y": 2016
+      },
+      {
+       "t": "Nightfall",
+       "y": 2017
+      },
+      {
+       "t": "Flashback",
+       "y": 2018
+      },
+      {
+       "t": "Legacy",
+       "y": 2019
+      },
+      {
+       "t": "Unlocked",
+       "y": 2020,
+       "n": "Book 8.5."
+      },
+      {
+       "t": "Stellarlune",
+       "y": 2022
+      },
+      {
+       "t": "Unraveled",
+       "y": 2024,
+       "n": "Book 9.5, told from Keefe's side.",
+       "aka": [
+        "Keeper of the Lost Cities. Book 9.5, Unraveled",
+        "Unraveled Book 9.5"
+       ]
+      },
+      {
+       "t": "Elysian",
+       "n": "Book 10.",
+       "up": "Release date not confirmed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sanderson",
+   "name": "Brandon Sanderson for younger readers",
+   "author": "Brandon Sanderson",
+   "match": [
+    "Brandon Sanderson"
+   ],
+   "intro": "Two series he's started. Skyward is sci-fi; Alcatraz is a goofy fantasy comedy.",
+   "sections": [
+    {
+     "name": "Skyward",
+     "books": [
+      {
+       "t": "Skyward",
+       "y": 2018
+      },
+      {
+       "t": "Starsight",
+       "y": 2019
+      },
+      {
+       "t": "Sunreach",
+       "y": 2021,
+       "n": "Novella. Between Starsight and Cytonic."
+      },
+      {
+       "t": "ReDawn",
+       "y": 2021,
+       "n": "Novella."
+      },
+      {
+       "t": "Cytonic",
+       "y": 2021
+      },
+      {
+       "t": "Evershore",
+       "y": 2021,
+       "n": "Novella. Between Cytonic and Defiant."
+      },
+      {
+       "t": "Defiant",
+       "y": 2023,
+       "n": "The finale."
+      }
+     ]
+    },
+    {
+     "name": "Alcatraz",
+     "books": [
+      {
+       "t": "Alcatraz Versus the Evil Librarians",
+       "y": 2007
+      },
+      {
+       "t": "Alcatraz Versus the Scrivener's Bones",
+       "y": 2008
+      },
+      {
+       "t": "Alcatraz Versus the Knights of Crystallia",
+       "y": 2009
+      },
+      {
+       "t": "Alcatraz Versus the Shattered Lens",
+       "y": 2010
+      },
+      {
+       "t": "The Dark Talent",
+       "y": 2016
+      },
+      {
+       "t": "Bastille Versus the Evil Librarians",
+       "y": 2022,
+       "n": "The last one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spyschool",
+   "name": "Spy School",
+   "author": "Stuart Gibbs",
+   "match": [
+    "Stuart Gibbs"
+   ],
+   "intro": "Read in order; the running jokes build.",
+   "sections": [
+    {
+     "name": "Spy School",
+     "books": [
+      {
+       "t": "Spy School",
+       "y": 2012,
+       "n": "Start here."
+      },
+      {
+       "t": "Spy Camp",
+       "y": 2013
+      },
+      {
+       "t": "Evil Spy School",
+       "y": 2015
+      },
+      {
+       "t": "Spy Ski School",
+       "y": 2016
+      },
+      {
+       "t": "Spy School Secret Service",
+       "y": 2017,
+       "aka": [
+        "Secret Service"
+       ]
+      },
+      {
+       "t": "Spy School Goes South",
+       "y": 2018
+      },
+      {
+       "t": "Spy School British Invasion",
+       "y": 2019,
+       "aka": [
+        "British Invasion"
+       ]
+      },
+      {
+       "t": "Spy School Revolution",
+       "y": 2020,
+       "aka": [
+        "Revolution"
+       ]
+      },
+      {
+       "t": "Spy School at Sea",
+       "y": 2021
+      },
+      {
+       "t": "Spy School Project X",
+       "y": 2022
+      },
+      {
+       "t": "Spy School Goes North",
+       "y": 2023
+      },
+      {
+       "t": "Spy School Goes Wild",
+       "y": 2024
+      },
+      {
+       "t": "Spy School Blackout",
+       "y": 2025
+      },
+      {
+       "t": "Spy School Goes East",
+       "y": 2026
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alexrider",
+   "name": "Alex Rider",
+   "author": "Anthony Horowitz",
+   "match": [
+    "Anthony Horowitz"
+   ],
+   "intro": "Teen spy thrillers. Read in order.",
+   "sections": [
+    {
+     "name": "Alex Rider",
+     "books": [
+      {
+       "t": "Stormbreaker",
+       "y": 2000,
+       "n": "Start here."
+      },
+      {
+       "t": "Point Blank",
+       "y": 2001,
+       "aka": [
+        "Point Blanc"
+       ]
+      },
+      {
+       "t": "Skeleton Key",
+       "y": 2002
+      },
+      {
+       "t": "Eagle Strike",
+       "y": 2003
+      },
+      {
+       "t": "Scorpia",
+       "y": 2004
+      },
+      {
+       "t": "Ark Angel",
+       "y": 2005
+      },
+      {
+       "t": "Snakehead",
+       "y": 2007
+      },
+      {
+       "t": "Crocodile Tears",
+       "y": 2009
+      },
+      {
+       "t": "Scorpia Rising",
+       "y": 2011
+      },
+      {
+       "t": "Russian Roulette",
+       "y": 2013,
+       "n": "Prequel about the assassin Yassen. Best after Scorpia Rising."
+      },
+      {
+       "t": "Never Say Die",
+       "y": 2017
+      },
+      {
+       "t": "Nightshade",
+       "y": 2020
+      },
+      {
+       "t": "Nightshade Revenge",
+       "y": 2023
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wimpy",
+   "name": "Diary of a Wimpy Kid",
+   "author": "Jeff Kinney",
+   "match": [
+    "Jeff Kinney"
+   ],
+   "intro": "Any order works, but the numbers keep the running gags straight.",
+   "sections": [
+    {
+     "name": "Diary of a Wimpy Kid",
+     "books": [
+      {
+       "t": "Diary of a Wimpy Kid",
+       "y": 2007,
+       "aka": [
+        "Diary of a Wimpy Kid: Greg Heffley's Journal"
+       ]
+      },
+      {
+       "t": "Rodrick Rules",
+       "y": 2008
+      },
+      {
+       "t": "The Last Straw",
+       "y": 2009
+      },
+      {
+       "t": "Dog Days",
+       "y": 2009
+      },
+      {
+       "t": "The Ugly Truth",
+       "y": 2010
+      },
+      {
+       "t": "Cabin Fever",
+       "y": 2011
+      },
+      {
+       "t": "The Third Wheel",
+       "y": 2012
+      },
+      {
+       "t": "Hard Luck",
+       "y": 2013
+      },
+      {
+       "t": "The Long Haul",
+       "y": 2014
+      },
+      {
+       "t": "Old School",
+       "y": 2015
+      },
+      {
+       "t": "Double Down",
+       "y": 2016
+      },
+      {
+       "t": "The Getaway",
+       "y": 2017
+      },
+      {
+       "t": "The Meltdown",
+       "y": 2018
+      },
+      {
+       "t": "Wrecking Ball",
+       "y": 2019
+      },
+      {
+       "t": "The Deep End",
+       "y": 2020
+      },
+      {
+       "t": "Big Shot",
+       "y": 2021
+      },
+      {
+       "t": "Diper Överlöde",
+       "y": 2022
+      },
+      {
+       "t": "No Brainer",
+       "y": 2023
+      },
+      {
+       "t": "Hot Mess",
+       "y": 2024
+      },
+      {
+       "t": "Partypooper",
+       "y": 2025
+      },
+      {
+       "t": "Fight or Flight",
+       "y": 2026
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hdm",
+   "name": "His Dark Materials",
+   "author": "Philip Pullman",
+   "match": [
+    "Philip Pullman"
+   ],
+   "intro": "He read books 2 and 3 from the library, so check that he read The Golden Compass. The Book of Dust is older and longer.",
+   "sections": [
+    {
+     "name": "His Dark Materials",
+     "books": [
+      {
+       "t": "The Golden Compass",
+       "y": 1995,
+       "aka": [
+        "Northern Lights"
+       ]
+      },
+      {
+       "t": "The Subtle Knife",
+       "y": 1997
+      },
+      {
+       "t": "The Amber Spyglass",
+       "y": 2000
+      }
+     ]
+    },
+    {
+     "name": "The Book of Dust",
+     "books": [
+      {
+       "t": "La Belle Sauvage",
+       "y": 2017,
+       "n": "Prequel. Lyra as a baby."
+      },
+      {
+       "t": "The Secret Commonwealth",
+       "y": 2019,
+       "n": "Sequel. Lyra at 20; more grown-up."
+      },
+      {
+       "t": "The Rose Field",
+       "y": 2025,
+       "n": "The finale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "narnia",
+   "name": "The Chronicles of Narnia",
+   "author": "C. S. Lewis",
+   "match": [
+    "C. S. Lewis",
+    "C.S. Lewis"
+   ],
+   "intro": "Publication order, the way most people recommend reading it.",
+   "sections": [
+    {
+     "name": "Narnia",
+     "books": [
+      {
+       "t": "The Lion, the Witch and the Wardrobe",
+       "y": 1950
+      },
+      {
+       "t": "Prince Caspian",
+       "y": 1951,
+       "aka": [
+        "Prince Caspian: The Return to Narnia"
+       ]
+      },
+      {
+       "t": "The Voyage of the Dawn Treader",
+       "y": 1952
+      },
+      {
+       "t": "The Silver Chair",
+       "y": 1953
+      },
+      {
+       "t": "The Horse and His Boy",
+       "y": 1954
+      },
+      {
+       "t": "The Magician's Nephew",
+       "y": 1955,
+       "n": "The prequel. How Narnia began."
+      },
+      {
+       "t": "The Last Battle",
+       "y": 1956
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wot",
+   "name": "The Wheel of Time",
+   "author": "Robert Jordan",
+   "match": [
+    "Robert Jordan"
+   ],
+   "intro": "Long adult epic fantasy. Brandon Sanderson finished the last three books.",
+   "sections": [
+    {
+     "name": "The Wheel of Time",
+     "books": [
+      {
+       "t": "The Eye of the World",
+       "y": 1990,
+       "n": "Start here."
+      },
+      {
+       "t": "The Great Hunt",
+       "y": 1990
+      },
+      {
+       "t": "The Dragon Reborn",
+       "y": 1991
+      },
+      {
+       "t": "The Shadow Rising",
+       "y": 1992
+      },
+      {
+       "t": "The Fires of Heaven",
+       "y": 1993
+      },
+      {
+       "t": "Lord of Chaos",
+       "y": 1994
+      },
+      {
+       "t": "A Crown of Swords",
+       "y": 1996
+      },
+      {
+       "t": "The Path of Daggers",
+       "y": 1998
+      },
+      {
+       "t": "Winter's Heart",
+       "y": 2000
+      },
+      {
+       "t": "Crossroads of Twilight",
+       "y": 2003
+      },
+      {
+       "t": "Knife of Dreams",
+       "y": 2005
+      },
+      {
+       "t": "New Spring",
+       "y": 2004,
+       "n": "Prequel. Best after Knife of Dreams."
+      },
+      {
+       "t": "The Gathering Storm",
+       "y": 2009
+      },
+      {
+       "t": "Towers of Midnight",
+       "y": 2010
+      },
+      {
+       "t": "A Memory of Light",
+       "y": 2013
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "name": "Small Spaces",
+   "author": "Katherine Arden",
+   "match": [
+    "Katherine Arden"
+   ],
+   "intro": "Spooky, four books, read in order.",
+   "sections": [
+    {
+     "name": "Small Spaces",
+     "books": [
+      {
+       "t": "Small Spaces",
+       "y": 2018
+      },
+      {
+       "t": "Dead Voices",
+       "y": 2019
+      },
+      {
+       "t": "Dark Waters",
+       "y": 2021
+      },
+      {
+       "t": "Hollow Dolls",
+       "y": 2022
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sge",
+   "name": "The School for Good and Evil",
+   "author": "Soman Chainani",
+   "match": [
+    "Soman Chainani"
+   ],
+   "intro": "Main series first. The two prequels are about the brothers who run the School.",
+   "sections": [
+    {
+     "name": "Main series",
+     "books": [
+      {
+       "t": "The School for Good and Evil",
+       "y": 2013
+      },
+      {
+       "t": "A World Without Princes",
+       "y": 2014
+      },
+      {
+       "t": "The Last Ever After",
+       "y": 2015
+      },
+      {
+       "t": "Quests for Glory",
+       "y": 2017
+      },
+      {
+       "t": "A Crystal of Time",
+       "y": 2018
+      },
+      {
+       "t": "One True King",
+       "y": 2020
+      }
+     ]
+    },
+    {
+     "name": "Prequels",
+     "books": [
+      {
+       "t": "Rise of the School for Good and Evil",
+       "y": 2022
+      },
+      {
+       "t": "Fall of the School for Good and Evil",
+       "y": 2023
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "impossible",
+   "name": "Impossible Creatures",
+   "author": "Katherine Rundell",
+   "match": [
+    "Katherine Rundell"
+   ],
+   "intro": "A newer series. More books are planned.",
+   "sections": [
+    {
+     "name": "Impossible Creatures",
+     "books": [
+      {
+       "t": "Impossible Creatures",
+       "y": 2023
+      },
+      {
+       "t": "The Poisoned King",
+       "y": 2025
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

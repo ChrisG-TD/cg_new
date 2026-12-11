@@ -80,7 +80,40 @@
   .bar h2 { font-size: 24px; margin-right: auto; }
   .chip { padding: 7px 14px; border-radius: 99px; background: var(--ink2); color: var(--muted); font-size: 15px; }
   .chip.on { background: var(--paper); color: var(--ink); font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(132px, 13vw, 180px), 1fr)); gap: 22px 18px; }
+  .group { margin: 26px 0 10px; display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .group h3 { font-size: 21px; }
+  .group small { color: var(--muted); }
+  .group .link, .link { margin-left: auto; color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .book .t { font-size: 15px; }
+  .strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
+  .next { flex: 0 0 auto; width: 300px; display: flex; gap: 12px; text-align: left; background: var(--ink2); border-radius: var(--r);
+    padding: 12px; scroll-snap-align: start; border: 1px solid var(--line); }
+  .next .cover { width: 70px; flex: none; }
+  .next b { display: block; line-height: 1.2; }
+  .next small { color: var(--muted); font-size: 13px; display: block; margin-top: 4px; }
+  .next .why { color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .wide { width: min(760px, 100%) !important; }
+  .gsec { margin-top: 22px; }
+  .gsec h4 { font: 800 18px "Bricolage Grotesque", sans-serif; margin: 0; display: flex; gap: 8px; align-items: baseline; }
+  .gsec h4 small { font: 400 13px "Atkinson Hyperlegible", sans-serif; color: var(--muted); }
+  .gsec p { color: var(--muted); margin: 4px 0 6px; font-size: 15px; }
+  .entry { display: flex; gap: 12px; align-items: center; padding: 9px 4px; border-top: 1px solid var(--line); }
+  .entry .mark { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; flex: none; font-size: 15px; font-weight: 800; }
+  .entry.read .mark { background: var(--moss); border-color: var(--moss); color: var(--ink); }
+  .entry.want .mark { border-color: var(--gold); color: var(--gold); }
+  .entry.reading .mark { border-color: var(--paper); }
+  .entry .info { flex: 1; min-width: 0; }
+  .entry .info b { font-weight: 700; }
+  .entry.read .info b { color: var(--muted); }
+  .entry .info small { display: block; color: var(--muted); font-size: 13px; }
+  .entry .add { padding: 7px 12px; border-radius: 10px; background: var(--ink3); font-size: 14px; white-space: nowrap; }
+  .entry .pill { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--gold); color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .entry .soon { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .entry.focus { background: rgba(242,177,52,.12); border-radius: 10px; }
+  .progress { height: 8px; background: var(--ink); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+  .progress i { display: block; height: 100%; background: var(--moss); }
+  .glist .result { border-radius: 0; }
   .book { text-align: left; }
   .cover { position: relative; aspect-ratio: 2/3; border-radius: 6px; overflow: hidden; background: var(--ink2);
     box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .15s; }
@@ -164,9 +197,11 @@
   </div>
 
   <div id="banners"></div>
+  <div id="upnext"></div>
 
   <div class="bar">
     <h2>My books</h2>
+    <button class="chip" id="guidesBtn" style="color:var(--gold)">📚 Reading orders</button>
     <button class="chip on" data-view="read">Read</button>
     <button class="chip" data-view="reading">Reading</button>
     <button class="chip" data-view="want">Want to read</button>
@@ -176,6 +211,8 @@
     <button class="chip on" data-sort="recent">Recent</button>
     <button class="chip" data-sort="stars">Top rated</button>
     <button class="chip" data-sort="most">Most reread</button>
+    <button class="chip" data-sort="author">Author</button>
+    <button class="chip" data-sort="series">Series</button>
     <button class="chip" data-sort="az">A to Z</button>
   </div>
   <div class="grid" id="grid"><div class="spin"></div></div>
@@ -294,7 +331,7 @@ const visible = b => b.Status !== 'Not read';
 
 /* ======= render ======= */
 function render() {
-  renderStats(); renderBanners(); renderGrid();
+  renderStats(); renderBanners(); renderUpNext(); renderGrid();
 }
 
 function renderStats() {
@@ -331,12 +368,62 @@ function renderBanners() {
   }
 }
 
-function renderGrid() {
-  const g = $('#grid');
+function sortedBooks() {
   let books = data.books.filter(visible);
   if (view === 'read') books = books.filter(b => finishedReads(b.BookID).length && b.Status !== 'Reading');
   if (view === 'reading') books = books.filter(b => b.Status === 'Reading');
   if (view === 'want') books = books.filter(b => b.Status === 'Want');
+  return books;
+}
+const lastName = a => { const p = String(a || '').trim().split(/\s+/); return (p[p.length - 1] || '').toLowerCase(); };
+const GENERIC = /^(extras|crossover|more from this world|main series|prequels|side series)$/i;
+const secLabel = (g, name) => GENERIC.test(name) ? g.name : name;
+function seriesOf(b) {
+  const hit = guideEntryFor(b);
+  if (hit) return { name: secLabel(hit.g, hit.e.section), num: hit.e.order + 1, guide: hit.g };
+  if (b.Series) return { name: b.Series, num: Number(b.SeriesNum) || 0 };
+  return null;
+}
+function bookTile(b) {
+  const n = finishedReads(b.BookID).length;
+  return h('button', { class: 'book', onclick: () => openBook(b.BookID) },
+    h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author), n > 1 ? h('span', { class: 'badge' }, `×${n}`) : null),
+    h('div', { class: 't' }, b.Title),
+    h('div', { class: 's' }, b.Stars ? '★'.repeat(b.Stars) : ''));
+}
+function renderGrid() {
+  const g = $('#grid');
+  const books = sortedBooks();
+  if (!books.length) {
+    g.className = 'grid';
+    g.replaceChildren(h('div', { class: 'empty' }, view === 'want' ? 'Nothing on the list yet. Search a book and tap "Want to read," or add from a reading order.' : 'Nothing here yet.'));
+    return;
+  }
+  if (sort === 'author' || sort === 'series') {
+    const groups = new Map();
+    books.forEach(b => {
+      let key, label, sub = '', guide = null, num = 0;
+      if (sort === 'author') { key = b.Author ? lastName(b.Author) + '|' + b.Author : '~'; label = b.Author || 'Unknown author'; }
+      else {
+        const sr = seriesOf(b);
+        if (sr) { key = '0|' + keyOf(sr.name); label = sr.name; num = sr.num; guide = sr.guide || (guideEntryFor(b) || {}).g; }
+        else { key = '1|'; label = 'Not in a series'; }
+      }
+      if (!groups.has(key)) groups.set(key, { label, guide, items: [] });
+      const grp = groups.get(key); if (guide && !grp.guide) grp.guide = guide;
+      grp.items.push({ b, num });
+    });
+    g.className = '';
+    g.replaceChildren(...[...groups.entries()].sort((a, b) => a[0].localeCompare(b[0])).flatMap(([, grp]) => {
+      grp.items.sort((x, y) => sort === 'series' ? (x.num - y.num) || keyOf(x.b.Title).localeCompare(keyOf(y.b.Title))
+        : (seriesOf(x.b) || {}).name === (seriesOf(y.b) || {}).name ? ((seriesOf(x.b) || {}).num || 0) - ((seriesOf(y.b) || {}).num || 0) || keyOf(x.b.Title).localeCompare(keyOf(y.b.Title))
+        : keyOf(x.b.Title).localeCompare(keyOf(y.b.Title)));
+      const head = h('div', { class: 'group' }, h('h3', {}, grp.label), h('small', {}, `${grp.items.length} book${grp.items.length > 1 ? 's' : ''}`),
+        grp.guide ? h('button', { class: 'link', onclick: () => openGuide(grp.guide.id, grp.label) }, 'Reading order →') : null);
+      return [head, h('div', { class: 'grid' }, ...grp.items.map(x => bookTile(x.b)))];
+    }));
+    return;
+  }
   const cmp = {
     recent: (a, b) => lastDate(b).localeCompare(lastDate(a)),
     stars: (a, b) => (Number(b.Stars) || 0) - (Number(a.Stars) || 0) || lastDate(b).localeCompare(lastDate(a)),
@@ -344,17 +431,182 @@ function renderGrid() {
     az: (a, b) => keyOf(a.Title).localeCompare(keyOf(b.Title))
   }[sort];
   books.sort(cmp);
-  if (!books.length) {
-    g.replaceChildren(h('div', { class: 'empty' }, view === 'want' ? 'Nothing on the list yet. Search a book and tap "Want to read."' : 'Nothing here yet.'));
-    return;
+  g.className = 'grid';
+  g.replaceChildren(...books.map(bookTile));
+}
+
+/* ======= series guides ======= */
+let guides = [];
+async function loadGuides() {
+  try { const r = await fetch('series.json', { cache: 'no-cache' }); guides = (await r.json()).guides || []; } catch (e) { guides = []; }
+  guides.forEach(g => { let n = 0; g.sections.forEach(sec => sec.books.forEach(e => {
+    e.keys = [e.t, ...(e.aka || [])].map(keyOf); e.section = sec.name; e.order = n++; })); });
+  if (data.books.length) render();
+}
+const normA = a => String(a || '').toLowerCase().replace(/[^a-z]/g, '');
+function shelfMap() {
+  const m = new Map();
+  data.books.filter(visible).forEach(b => {
+    const k = keyOf(b.Title);
+    if (!m.has(k)) m.set(k, []); m.get(k).push(b);
+    if (b.Title.includes(':') && !/graphic novel/i.test(b.Title)) {
+      const k2 = keyOf(b.Title.split(':')[0]);
+      if (!m.has(k2)) m.set(k2, []); m.get(k2).push(b);
+    }
+  });
+  return m;
+}
+function entryState(e, map) {
+  let best = null;
+  for (const k of e.keys) for (const b of (map.get(k) || [])) {
+    if (finishedReads(b.BookID).length) return { state: 'read', book: b };
+    const st = b.Status === 'Reading' ? 'reading' : b.Status === 'Want' ? 'want' : null;
+    if (st && !best) best = { state: st, book: b };
   }
-  g.replaceChildren(...books.map(b => {
-    const n = finishedReads(b.BookID).length;
-    return h('button', { class: 'book', onclick: () => openBook(b.BookID) },
-      h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author), n > 1 ? h('span', { class: 'badge' }, `×${n}`) : null),
-      h('div', { class: 't' }, b.Title),
-      h('div', { class: 's' }, b.Stars ? '★'.repeat(b.Stars) : ''));
-  }));
+  return best || { state: 'none' };
+}
+function guideEntryFor(b) {
+  const keys = [keyOf(b.Title)];
+  if (b.Title.includes(':') && !/graphic novel/i.test(b.Title)) keys.push(keyOf(b.Title.split(':')[0]));
+  for (const g of guides) for (const sec of g.sections) for (const e of sec.books)
+    if (e.keys.some(k => keys.includes(k))) return { g, e };
+  return null;
+}
+function guideFor(b) {
+  const hit = guideEntryFor(b);
+  if (hit) return hit.g;
+  return guides.find(g => (g.match || []).some(a => normA(a) === normA(b.Author))) || null;
+}
+function upNextList() {
+  const map = shelfMap(), out = [];
+  for (const g of guides) {
+    let prevMainDone = false, prevWhen = '', offered = false;
+    for (const sec of g.sections) {
+      const st = sec.books.map(e => entryState(e, map));
+      const readIdx = st.map((x, i) => x.state === 'read' ? i : -1).filter(i => i >= 0);
+      const when = readIdx.map(i => lastDate(st[i].book)).sort().pop() || '';
+      const avail = (e, i) => !e.up && st[i].state !== 'read';
+      if (readIdx.length) {
+        const last = Math.max(...readIdx);
+        let i = sec.books.findIndex((e, j) => j > last && avail(e, j));
+        if (i < 0) i = sec.books.findIndex(avail);
+        if (i >= 0) out.push({ g, sec, e: sec.books[i], state: st[i].state, when, why: `Next in ${secLabel(g, sec.name)}` });
+      } else if (!sec.side && prevMainDone && !offered) {
+        const i = sec.books.findIndex(avail);
+        if (i >= 0) { out.push({ g, sec, e: sec.books[i], state: st[i].state, when: prevWhen, why: `Start ${sec.name}` }); offered = true; }
+      }
+      if (!sec.side) {
+        const done = sec.books.every((e, i) => e.up || st[i].state === 'read');
+        prevMainDone = done; if (when) prevWhen = when;
+      }
+    }
+  }
+  return out.sort((a, b) => b.when.localeCompare(a.when)).slice(0, 10);
+}
+
+const coverCache = (() => { try { return JSON.parse(store.get('shelfCovers') || '{}'); } catch (e) { return {}; } })();
+async function lookupCover(title, author) {
+  const k = keyOf(title) + '|' + normA(author);
+  if (k in coverCache) return coverCache[k];
+  let doc = null;
+  try {
+    const r = await fetch(`${OL}/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=1&fields=key,title,author_name,cover_i,number_of_pages_median,subject`);
+    const d = ((await r.json()).docs || [])[0];
+    if (d) doc = { olKey: d.key, author: (d.author_name || [])[0] || author, pages: d.number_of_pages_median || '', subjects: (d.subject || []).slice(0, 8),
+      cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '' };
+  } catch (e) { return null; }
+  coverCache[k] = doc; store.set('shelfCovers', JSON.stringify(coverCache));
+  return doc;
+}
+function lazyCover(holder, title, author) {
+  holder.replaceChildren(coverEl('', title, author));
+  lookupCover(title, author).then(d => { if (d && d.cover) holder.replaceChildren(coverEl(d.cover, title, author)); });
+}
+
+function renderUpNext() {
+  const box = $('#upnext');
+  const list = guides.length ? upNextList() : [];
+  if (!list.length) { box.replaceChildren(); return; }
+  box.replaceChildren(
+    h('div', { class: 'bar', style: 'margin-bottom:8px' }, h('h2', {}, 'Up next in your series')),
+    h('div', { class: 'strip' }, ...list.map(x => {
+      const cov = h('div', { class: 'cover' });
+      lazyCover(cov, x.e.t, x.g.author);
+      return h('button', { class: 'next', onclick: () => openGuide(x.g.id, x.e.t) }, cov,
+        h('div', {}, h('div', { class: 'why' }, x.why), h('b', {}, x.e.t),
+          h('small', {}, [x.g.author, x.e.y].filter(Boolean).join(' · ')),
+          x.e.n ? h('small', {}, x.e.n) : null,
+          x.state === 'want' ? h('small', { style: 'color:var(--gold)' }, 'On your list') : null));
+    })));
+}
+
+function openGuideList() {
+  const map = shelfMap();
+  const close = modal(
+    h('div', { class: 'top' }, h('div', {}, h('h3', {}, 'Reading orders'), h('div', { class: 'by' }, 'Every book in the series, in the order to read them.')),
+      h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
+    h('div', { class: 'results glist', style: 'margin-top:16px' }, ...guides.map(g => {
+      const all = g.sections.flatMap(sec => sec.books).filter(e => !e.up);
+      const read = all.filter(e => entryState(e, map).state === 'read').length;
+      return h('button', { class: 'result', onclick: () => { close(); openGuide(g.id); } },
+        h('span', { style: 'flex:1' }, h('b', {}, g.name), h('small', {}, `${g.author} · ${read} of ${all.length} read`)),
+        h('span', { class: 'link' }, '→'));
+    })));
+}
+
+function openGuide(id, focus) {
+  const g = guides.find(x => x.id === id);
+  if (!g) return;
+  const map = shelfMap();
+  const all = g.sections.flatMap(sec => sec.books).filter(e => !e.up);
+  const read = all.filter(e => entryState(e, map).state === 'read').length;
+  const nextSet = new Set(upNextList().filter(x => x.g === g).map(x => x.e));
+  let focusEl = null;
+  const close = modal(
+    h('div', { class: 'top' },
+      h('div', {}, h('h3', {}, g.name), h('div', { class: 'by' }, g.author),
+        h('div', { class: 'note' }, g.intro),
+        h('div', { class: 'by', style: 'margin-top:10px' }, `You've read ${read} of ${all.length}`),
+        h('div', { class: 'progress' }, h('i', { style: `width:${all.length ? Math.round(read / all.length * 100) : 0}%` }))),
+      h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
+    ...g.sections.map(sec => h('div', { class: 'gsec' },
+      h('h4', {}, sec.name, sec.side ? h('small', {}, 'side series') : null),
+      sec.note ? h('p', {}, sec.note) : null,
+      ...sec.books.map(e => {
+        const st = entryState(e, map);
+        const cls = 'entry ' + (st.state === 'none' ? '' : st.state);
+        const mark = { read: '✓', want: '★', reading: '…', none: '' }[st.state];
+        let right;
+        if (st.state === 'read') right = st.book && st.book.Stars ? h('span', { style: 'color:var(--gold)' }, '★'.repeat(st.book.Stars)) : null;
+        else if (st.state === 'reading') right = h('span', { class: 'soon' }, 'Reading now');
+        else if (st.state === 'want') right = h('span', { class: 'soon', style: 'color:var(--gold)' }, 'On your list');
+        else {
+          const btn = h('button', { class: 'add', onclick: () => addWant(e, g, btn, focus) }, '＋ Want to read');
+          right = h('span', { style: 'display:flex;gap:8px;align-items:center' }, e.up ? h('span', { class: 'soon' }, e.up) : null, btn);
+        }
+        const row = h('div', { class: cls + (focus && (e.t === focus) ? ' focus' : '') },
+          h('div', { class: 'mark' }, mark),
+          h('div', { class: 'info' }, h('b', {}, e.t), nextSet.has(e) ? h('span', { class: 'pill', style: 'margin-left:8px' }, 'Up next') : null,
+            h('small', {}, [e.y && !e.up ? e.y : null, e.n].filter(Boolean).join(' · '))),
+          right);
+        if (focus && (e.t === focus || sec.name === focus) && !focusEl) focusEl = row;
+        return row;
+      }))));
+  $('#modal .sheet').classList.add('wide');
+  if (focusEl) setTimeout(() => focusEl.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+}
+
+async function addWant(e, g, btn, focus) {
+  btn.disabled = true; btn.textContent = 'Adding…';
+  const d = await lookupCover(e.t, g.author) || {};
+  const taken = d.olKey && data.books.some(b => b.OLKey === d.olKey);
+  const book = { title: e.t, author: d.author || g.author, cover: d.cover || '', olKey: taken ? '' : (d.olKey || ''), subjects: d.subjects || [], pages: d.pages || '' };
+  try {
+    await api('log', { book, status: 'Want' });
+    toast(`Added ${e.t} to your list`);
+    await load();
+    openGuide(g.id, e.t);
+  } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = '＋ Want to read'; }
 }
 
 const PALETTE = ['#7a3b2e', '#2e5e4e', '#3d4f7a', '#6b4f8a', '#8a6a2e', '#2e6a7a', '#7a2e55', '#4f6b2e'];
@@ -491,6 +743,7 @@ function openBook(id) {
       starPicker(r.Stars, async v => { try { await api('rate', { readId: r.ReadID, stars: v || '' }); await load(); } catch (e) { toast(e.message); } }, true)))),
     h('div', { class: 'row' },
       h('button', { class: 'ghost', onclick: () => { close(); openLog({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL, olKey: b.OLKey }); } }, '📖 Read it again'),
+      guideFor(b) ? h('button', { class: 'ghost', onclick: () => { close(); const hit = guideEntryFor(b); openGuide(guideFor(b).id, hit ? hit.e.t : null); } }, '📚 Reading order') : null,
       b.Status === 'Reading' ? h('button', { class: 'ghost', onclick: () => { close(); openLog({ bookId: b.BookID, title: b.Title, author: b.Author, cover: b.CoverURL }, 'Finished'); } }, '✅ I finished it') : null));
 }
 
@@ -555,6 +808,8 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
 document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
   sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); });
 
+$('#guidesBtn').onclick = openGuideList;
+loadGuides();
 if (pin) { $('#app').classList.remove('hidden'); load(); } else showPin();
 </script>
 </body>
