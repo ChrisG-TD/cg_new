@@ -275,15 +275,43 @@ function h(tag, attrs, ...kids) {
 const $ = s => document.querySelector(s);
 
 /* ======= API ======= */
+// Some iPads (Safari with strict privacy or school settings) block cross-site fetch.
+// Fallback: load the reply as a script tag, which those setups still allow.
+let useScriptMode = store.get('shelfScriptMode') === '1';
+let cbSeq = 0;
+function scriptCall(body) {
+  return new Promise((resolve, reject) => {
+    const cb = '__shelf' + Date.now().toString(36) + (cbSeq++);
+    const el = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error("Couldn't reach the shelf. Check the internet connection.")); }, 25000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; el.remove(); }
+    window[cb] = out => { cleanup(); resolve(out); };
+    el.onerror = () => { cleanup(); reject(new Error("Couldn't reach the shelf. Check the internet connection.")); };
+    el.src = `${API}?callback=${cb}&payload=${encodeURIComponent(JSON.stringify(body))}`;
+    document.head.append(el);
+  });
+}
+async function fetchCall(body) {
+  const res = body.action === 'list'
+    ? await fetch(`${API}?action=list&pin=${encodeURIComponent(body.pin)}`)
+    : await fetch(API, { method: 'POST', body: JSON.stringify(body) });
+  return res.json();
+}
 async function api(action, payload = {}) {
   if (!API) throw new Error('The backend URL is not set yet.');
-  let res;
-  if (action === 'list') {
-    res = await fetch(`${API}?action=list&pin=${encodeURIComponent(pin)}`);
-  } else {
-    res = await fetch(API, { method: 'POST', body: JSON.stringify({ action, pin, ...payload }) });
+  const body = { action, pin, ...payload };
+  let out;
+  if (useScriptMode) out = await scriptCall(body);
+  else {
+    try { out = await fetchCall(body); }
+    catch (e) {
+      // fetch blocked: switch modes for good on this device. Only reads retry on their own,
+      // so a save that may have gone through is never sent twice.
+      useScriptMode = true; store.set('shelfScriptMode', '1');
+      if (action !== 'list') throw new Error('Connection switched. Check your shelf, then try again if it didn\'t save.');
+      out = await scriptCall(body);
+    }
   }
-  const out = await res.json();
   if (!out.ok) {
     if (out.error === 'Wrong PIN') { store.del('shelfPin'); pin = ''; showPin(); }
     throw new Error(out.error || 'Something went wrong');
