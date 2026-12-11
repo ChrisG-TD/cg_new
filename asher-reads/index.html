@@ -174,6 +174,10 @@
   .facts div b { display: block; font: 800 22px "Bricolage Grotesque", sans-serif; }
   .facts div small { color: var(--muted); font-size: 13px; }
 
+  .totop { position: fixed; right: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%;
+    background: var(--gold); color: var(--ink); font-size: 26px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.45); z-index: 9;
+    opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
   .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--paper); color: var(--ink);
     padding: 12px 20px; border-radius: 99px; font-weight: 700; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
   .spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--gold); border-radius: 50%; animation: r .7s linear infinite; margin: 30px auto; }
@@ -226,6 +230,7 @@
 </main>
 
 <div id="modal"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <script>
 /* ======= config ======= */
@@ -440,6 +445,17 @@ function renderGrid() {
     az: (a, b) => keyOf(a.Title).localeCompare(keyOf(b.Title))
   }[sort];
   books.sort(cmp);
+  if (sort === 'recent') {
+    const dated = books.filter(b => lastDate(b)), undated = books.filter(b => !lastDate(b)).reverse();
+    if (undated.length) {
+      g.className = '';
+      g.replaceChildren(
+        dated.length ? h('div', { class: 'grid' }, ...dated.map(bookTile)) : null,
+        h('div', { class: 'group', id: 'readBefore' }, h('h3', {}, 'Read before'), h('small', {}, `${undated.length} ticked off with no date, newest first`)),
+        h('div', { class: 'grid' }, ...undated.map(bookTile)));
+      return;
+    }
+  }
   g.className = 'grid';
   g.replaceChildren(...books.map(bookTile));
 }
@@ -656,7 +672,7 @@ async function tickEntries(entries, g, btn) {
     out.results.forEach((r, i) => { ticked[entries[i].t] = r.readId; });
     await load();
     openGuide(g.id, entries.length === 1 ? entries[0].t : null, entries.length === 1 ? ticked : {});
-    toast(entries.length === 1 ? `Marked ${entries[0].t} as read` : `Marked ${entries.length} books as read`, 'Undo', async () => {
+    toast(entries.length === 1 ? `Added ${entries[0].t} to your shelf` : `Added ${entries.length} books to your shelf`, 'Undo', async () => {
       try { for (const r of out.results) await api('notMine', { readId: r.readId }); await load(); openGuide(g.id); toast('Undone'); }
       catch (err) { toast(err.message); }
     });
@@ -878,6 +894,8 @@ document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
   sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); });
 
 $('#guidesBtn').onclick = openGuideList;
+$('#totop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+window.addEventListener('scroll', () => $('#totop').classList.toggle('show', window.scrollY > 900), { passive: true });
 loadGuides();
 if (pin) { $('#app').classList.remove('hidden'); load(); } else showPin();
 </script>
