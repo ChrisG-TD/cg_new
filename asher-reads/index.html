@@ -174,6 +174,12 @@
   .facts div b { display: block; font: 800 22px "Bricolage Grotesque", sans-serif; }
   .facts div small { color: var(--muted); font-size: 13px; }
 
+  .shelfsearch { position: relative; display: flex; align-items: center; gap: 10px; background: var(--ink2); border: 2px solid var(--line);
+    border-radius: 14px; padding: 0 14px; margin: 4px 0 14px; }
+  .shelfsearch:focus-within { border-color: var(--moss); }
+  .shelfsearch svg { opacity: .6; flex: none; }
+  .shelfsearch input { flex: 1; background: none; border: 0; outline: none; padding: 13px 0; font-size: 17px; min-width: 0; }
+  #shelfCount { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .totop { position: fixed; right: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%;
     background: var(--gold); color: var(--ink); font-size: 26px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.45); z-index: 9;
     opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .2s, transform .2s; }
@@ -216,6 +222,11 @@
     <button class="chip on" data-view="read">Read</button>
     <button class="chip" data-view="reading">Reading</button>
     <button class="chip" data-view="want">Want to read</button>
+  </div>
+  <div class="shelfsearch">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="shelfQ" type="search" placeholder="Search my books: title, author or series" autocomplete="off" autocorrect="off" spellcheck="false">
+    <span id="shelfCount"></span>
   </div>
   <div class="bar" style="margin-top:0">
     <span style="color:var(--muted);font-size:14px;margin-right:4px">Sort</span>
@@ -382,8 +393,21 @@ function renderBanners() {
   }
 }
 
+let shelfQ = '';
+function matchesShelf(b) {
+  const sr = seriesOf(b);
+  const gd = guideEntryFor(b);
+  const hay = keyOf([b.Title, b.Author, b.Series, sr ? sr.name : '', gd ? gd.g.name : ''].join(' '));
+  return keyOf(shelfQ).split(' ').every(w => hay.includes(w));
+}
 function sortedBooks() {
   let books = data.books.filter(visible);
+  if (shelfQ.trim()) {
+    books = books.filter(matchesShelf);
+    $('#shelfCount').textContent = `${books.length} found`;
+    return books;
+  }
+  $('#shelfCount').textContent = '';
   if (view === 'read') books = books.filter(b => finishedReads(b.BookID).length && b.Status !== 'Reading');
   if (view === 'reading') books = books.filter(b => b.Status === 'Reading');
   if (view === 'want') books = books.filter(b => b.Status === 'Want');
@@ -410,7 +434,7 @@ function renderGrid() {
   const books = sortedBooks();
   if (!books.length) {
     g.className = 'grid';
-    g.replaceChildren(h('div', { class: 'empty' }, view === 'want' ? 'Nothing on the list yet. Search a book and tap "Want to read," or add from a reading order.' : 'Nothing here yet.'));
+    g.replaceChildren(h('div', { class: 'empty' }, shelfQ.trim() ? `Nothing on the shelf matches "${shelfQ.trim()}". To log a new book, use the big search box at the top.` : view === 'want' ? 'Nothing on the list yet. Search a book and tap "Want to read," or add from a reading order.' : 'Nothing here yet.'));
     return;
   }
   if (sort === 'author' || sort === 'series') {
@@ -894,6 +918,9 @@ document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
   sort = b.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === b)); renderGrid(); });
 
 $('#guidesBtn').onclick = openGuideList;
+let shelfTimer;
+$('#shelfQ').addEventListener('input', e => { clearTimeout(shelfTimer); shelfTimer = setTimeout(() => { shelfQ = e.target.value; renderGrid(); }, 150); });
+$('#shelfQ').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; shelfQ = ''; renderGrid(); } });
 $('#totop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 window.addEventListener('scroll', () => $('#totop').classList.toggle('show', window.scrollY > 900), { passive: true });
 loadGuides();
