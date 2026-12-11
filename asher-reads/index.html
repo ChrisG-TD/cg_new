@@ -110,6 +110,13 @@
   .entry .add { padding: 7px 12px; border-radius: 10px; background: var(--ink3); font-size: 14px; white-space: nowrap; }
   .entry .pill { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--gold); color: var(--ink); font-weight: 800; white-space: nowrap; }
   .entry .soon { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .entry button.mark { cursor: pointer; }
+  .entry button.mark:hover { border-color: var(--moss); }
+  .entry .sec { color: var(--gold); }
+  .gsec h4 .all { margin-left: auto; font: 700 13px "Atkinson Hyperlegible", sans-serif; color: var(--moss); padding: 4px 10px; border: 1px solid var(--moss); border-radius: 99px; }
+  .modes { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  .modes button { padding: 7px 12px; border-radius: 99px; background: var(--ink); color: var(--muted); font-size: 14px; }
+  .modes button.on { background: var(--paper); color: var(--ink); font-weight: 700; }
   .entry.focus { background: rgba(242,177,52,.12); border-radius: 10px; }
   .progress { height: 8px; background: var(--ink); border-radius: 99px; overflow: hidden; margin-top: 12px; }
   .progress i { display: block; height: 100%; background: var(--moss); }
@@ -321,7 +328,9 @@ async function press(k) {
 function readsFor(id) {
   return data.reads.filter(r => r.BookID === id).sort((a, b) => (a.Finished || '9').localeCompare(b.Finished || '9'));
 }
-function finishedReads(id) { return readsFor(id).filter(r => r.Finished); }
+const DATE_UNKNOWN = 'Read, date unknown';
+const isDone = r => !!r.Finished || r.Flag === DATE_UNKNOWN;
+function finishedReads(id) { return readsFor(id).filter(isDone); }
 function lastDate(b) { const r = readsFor(b.BookID); return r.length ? (r[r.length - 1].Finished || r[r.length - 1].Started || '') : ''; }
 function keyOf(t) { return String(t || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ' ').replace(/^(the|a|an) /, '').replace(/\s+/g, ' ').trim(); }
 function findLocal(doc) {
@@ -554,46 +563,104 @@ function openGuideList() {
     })));
 }
 
-function openGuide(id, focus) {
+let guideMode = 'read';
+function guideRows(g, mode) {
+  const flat = g.sections.flatMap(sec => sec.books.map(e => ({ e, sec })));
+  if (mode === 'story') return flat.slice().sort((a, b) => ((a.e.s ?? a.e.order) - (b.e.s ?? b.e.order)));
+  if (mode === 'pub') return flat.slice().sort((a, b) => ((a.e.y || 9999) - (b.e.y || 9999)) || (a.e.order - b.e.order));
+  return flat;
+}
+function openGuide(id, focus, ticked = {}) {
   const g = guides.find(x => x.id === id);
   if (!g) return;
   const map = shelfMap();
   const all = g.sections.flatMap(sec => sec.books).filter(e => !e.up);
   const read = all.filter(e => entryState(e, map).state === 'read').length;
   const nextSet = new Set(upNextList().filter(x => x.g === g).map(x => x.e));
+  const hasStory = g.sections.some(sec => sec.books.some(e => e.s !== undefined));
+  const hasPub = guideRows(g, 'pub').some((x, i) => x.e !== guideRows(g, 'read')[i].e);
+  if (guideMode === 'story' && !hasStory) guideMode = 'read';
   let focusEl = null;
+
+  const row = ({ e, sec }) => {
+    const st = entryState(e, map);
+    const cls = 'entry ' + (st.state === 'none' ? '' : st.state);
+    let right;
+    if (ticked[e.t]) right = h('span', { style: 'display:flex;gap:8px;align-items:center' }, h('span', { class: 'soon' }, 'Stars?'),
+      starPicker(0, async v => { try { await api('rate', { readId: ticked[e.t], stars: v || '' }); await load(); } catch (err) { toast(err.message); } }, true));
+    else if (st.state === 'read') right = st.book && st.book.Stars ? h('span', { style: 'color:var(--gold)' }, '★'.repeat(st.book.Stars)) : null;
+    else if (st.state === 'reading') right = h('span', { class: 'soon' }, 'Reading now');
+    else if (st.state === 'want') right = h('span', { class: 'soon', style: 'color:var(--gold)' }, 'On your list');
+    else {
+      const btn = h('button', { class: 'add', onclick: () => addWant(e, g, btn, focus) }, '＋ Want');
+      right = h('span', { style: 'display:flex;gap:8px;align-items:center' }, e.up ? h('span', { class: 'soon' }, e.up) : null, btn);
+    }
+    const mark = st.state === 'read' ? h('div', { class: 'mark' }, '✓')
+      : e.up ? h('div', { class: 'mark', style: 'opacity:.4' }, '')
+      : h('button', { class: 'mark', title: 'I read this', 'aria-label': `Mark ${e.t} as read`, onclick: ev => tickEntries([e], g, ev.currentTarget) }, st.state === 'want' ? '★' : st.state === 'reading' ? '…' : '');
+    const r = h('div', { class: cls + (focus && e.t === focus ? ' focus' : '') }, mark,
+      h('div', { class: 'info' }, h('b', {}, e.t), nextSet.has(e) ? h('span', { class: 'pill', style: 'margin-left:8px' }, 'Up next') : null,
+        h('small', {}, guideMode !== 'read' ? h('span', { class: 'sec' }, secLabel(g, sec.name) + (e.y || e.n ? ' · ' : '')) : null,
+          [e.y && !e.up ? e.y : null, e.n].filter(Boolean).join(' · '))),
+      right);
+    if (focus && (e.t === focus || sec.name === focus) && !focusEl) focusEl = r;
+    return r;
+  };
+
+  const modes = [['read', 'Read order'], hasStory ? ['story', 'Story order'] : null, hasPub ? ['pub', 'Publication order'] : null].filter(Boolean);
+  const body = guideMode === 'read'
+    ? g.sections.map(sec => {
+        const open = sec.books.filter(e => !e.up && entryState(e, map).state !== 'read');
+        return h('div', { class: 'gsec' },
+          h('h4', {}, sec.name, sec.side ? h('small', {}, 'side series') : null,
+            open.length > 1 ? h('button', { class: 'all', onclick: ev => tickEntries(open, g, ev.currentTarget) }, `✓ Read all ${open.length}`) : null),
+          sec.note ? h('p', {}, sec.note) : null,
+          ...sec.books.map(e => row({ e, sec })));
+      })
+    : [h('div', { class: 'gsec' }, h('p', {}, guideMode === 'story'
+        ? 'Story order: the order things happen in the world. Can spoil twists the first time through.'
+        : 'Publication order: the order the books came out.'), ...guideRows(g, guideMode).map(row))];
+
   const close = modal(
     h('div', { class: 'top' },
-      h('div', {}, h('h3', {}, g.name), h('div', { class: 'by' }, g.author),
+      h('div', { style: 'flex:1' }, h('h3', {}, g.name), h('div', { class: 'by' }, g.author),
         h('div', { class: 'note' }, g.intro),
-        h('div', { class: 'by', style: 'margin-top:10px' }, `You've read ${read} of ${all.length}`),
-        h('div', { class: 'progress' }, h('i', { style: `width:${all.length ? Math.round(read / all.length * 100) : 0}%` }))),
+        h('div', { class: 'by', style: 'margin-top:10px' }, `You've read ${read} of ${all.length}. Tap a box to mark a book read.`),
+        h('div', { class: 'progress' }, h('i', { style: `width:${all.length ? Math.round(read / all.length * 100) : 0}%` })),
+        modes.length > 1 ? h('div', { class: 'modes' }, ...modes.map(([m, label]) =>
+          h('button', { class: guideMode === m ? 'on' : '', onclick: () => { guideMode = m; openGuide(id, focus); } }, label))) : null),
       h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
-    ...g.sections.map(sec => h('div', { class: 'gsec' },
-      h('h4', {}, sec.name, sec.side ? h('small', {}, 'side series') : null),
-      sec.note ? h('p', {}, sec.note) : null,
-      ...sec.books.map(e => {
-        const st = entryState(e, map);
-        const cls = 'entry ' + (st.state === 'none' ? '' : st.state);
-        const mark = { read: '✓', want: '★', reading: '…', none: '' }[st.state];
-        let right;
-        if (st.state === 'read') right = st.book && st.book.Stars ? h('span', { style: 'color:var(--gold)' }, '★'.repeat(st.book.Stars)) : null;
-        else if (st.state === 'reading') right = h('span', { class: 'soon' }, 'Reading now');
-        else if (st.state === 'want') right = h('span', { class: 'soon', style: 'color:var(--gold)' }, 'On your list');
-        else {
-          const btn = h('button', { class: 'add', onclick: () => addWant(e, g, btn, focus) }, '＋ Want to read');
-          right = h('span', { style: 'display:flex;gap:8px;align-items:center' }, e.up ? h('span', { class: 'soon' }, e.up) : null, btn);
-        }
-        const row = h('div', { class: cls + (focus && (e.t === focus) ? ' focus' : '') },
-          h('div', { class: 'mark' }, mark),
-          h('div', { class: 'info' }, h('b', {}, e.t), nextSet.has(e) ? h('span', { class: 'pill', style: 'margin-left:8px' }, 'Up next') : null,
-            h('small', {}, [e.y && !e.up ? e.y : null, e.n].filter(Boolean).join(' · '))),
-          right);
-        if (focus && (e.t === focus || sec.name === focus) && !focusEl) focusEl = row;
-        return row;
-      }))));
+    ...body);
   $('#modal .sheet').classList.add('wide');
   if (focusEl) setTimeout(() => focusEl.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+}
+
+async function tickEntries(entries, g, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = btn.classList.contains('all') ? 'Saving…' : '…'; }
+  const map = shelfMap();
+  const items = [];
+  for (let i = 0; i < entries.length; i += 6) {
+    const chunk = await Promise.all(entries.slice(i, i + 6).map(async e => {
+      const st = entryState(e, map);
+      const d = await lookupCover(e.t, g.author) || {};
+      const taken = d.olKey && data.books.some(b => b.OLKey === d.olKey);
+      const book = st.book ? { bookId: st.book.BookID, title: st.book.Title, author: st.book.Author, cover: st.book.CoverURL ? '' : (d.cover || '') }
+        : { title: e.t, author: d.author || g.author, cover: d.cover || '', olKey: taken ? '' : (d.olKey || ''), subjects: d.subjects || [], pages: d.pages || '' };
+      return { book, status: 'Finished', noDate: true };
+    }));
+    items.push(...chunk);
+  }
+  try {
+    const out = await api('logMany', { items });
+    const ticked = {};
+    out.results.forEach((r, i) => { ticked[entries[i].t] = r.readId; });
+    await load();
+    openGuide(g.id, entries.length === 1 ? entries[0].t : null, entries.length === 1 ? ticked : {});
+    toast(entries.length === 1 ? `Marked ${entries[0].t} as read` : `Marked ${entries.length} books as read`, 'Undo', async () => {
+      try { for (const r of out.results) await api('notMine', { readId: r.readId }); await load(); openGuide(g.id); toast('Undone'); }
+      catch (err) { toast(err.message); }
+    });
+  } catch (err) { toast(err.message); if (btn) { btn.disabled = false; btn.textContent = '✓'; } }
 }
 
 async function addWant(e, g, btn, focus) {
@@ -724,7 +791,7 @@ function openLog(doc, presetStatus) {
 function openBook(id) {
   const b = data.books.find(x => x.BookID === id);
   const reads = readsFor(id);
-  const fin = reads.filter(r => r.Finished);
+  const fin = reads.filter(isDone);
   const close = modal(
     h('div', { class: 'top' },
       h('div', { class: 'cover' }, coverEl(b.CoverURL, b.Title, b.Author)),
@@ -734,11 +801,11 @@ function openBook(id) {
       h('button', { class: 'x', onclick: () => close(), 'aria-label': 'Close' }, '×')),
     h('div', { class: 'facts' },
       h('div', {}, h('b', {}, fin.length), h('small', {}, fin.length === 1 ? 'time read' : 'times read')),
-      fin.length ? h('div', {}, h('b', {}, nice(fin[0].Finished)), h('small', {}, 'first read')) : null,
-      fin.length > 1 ? h('div', {}, h('b', {}, nice(fin[fin.length - 1].Finished)), h('small', {}, 'last read')) : null),
+      fin.some(r => r.Finished) ? h('div', {}, h('b', {}, nice(fin.find(r => r.Finished).Finished)), h('small', {}, 'first logged read')) : null,
+      fin.filter(r => r.Finished).length > 1 ? h('div', {}, h('b', {}, nice(fin.filter(r => r.Finished).pop().Finished)), h('small', {}, 'last read')) : null),
     reads.length ? h('div', { class: 'label' }, 'Every time you read it') : null,
     h('div', { class: 'reads' }, ...reads.slice().reverse().map(r => h('div', { class: 'read' },
-      h('div', { class: 'd' }, r.Finished ? nice(r.Finished) : (r.Flag === 'Quit partway' ? 'Quit' : 'Reading now')),
+      h('div', { class: 'd' }, r.Finished ? nice(r.Finished) : r.Flag === DATE_UNKNOWN ? 'Read before' : (r.Flag === 'Quit partway' ? 'Quit' : 'Reading now')),
       h('div', { class: 'n' }, r.Note || (r.Via === 'PINES' ? 'From the library' : '')),
       starPicker(r.Stars, async v => { try { await api('rate', { readId: r.ReadID, stars: v || '' }); await load(); } catch (e) { toast(e.message); } }, true)))),
     h('div', { class: 'row' },
@@ -794,9 +861,11 @@ async function resolveInbox(item, doc) {
   } catch (e) { toast(e.message); }
 }
 
-function toast(msg) {
-  const t = h('div', { class: 'toast' }, msg);
-  document.body.append(t); setTimeout(() => t.remove(), 2600);
+function toast(msg, action, fn) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = h('div', { class: 'toast' }, msg,
+    action ? h('button', { style: 'margin-left:14px;text-decoration:underline;font-weight:800;color:var(--ink)', onclick: () => { t.remove(); fn(); } }, action) : null);
+  document.body.append(t); setTimeout(() => t.remove(), action ? 7000 : 2600);
 }
 
 /* ======= wire up ======= */

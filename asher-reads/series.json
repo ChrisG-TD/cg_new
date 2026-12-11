@@ -1,5 +1,6 @@
 {
  "updated": "2026-12-11",
+ "version": 2,
  "guides": [
   {
    "id": "riordan",
@@ -41,6 +42,7 @@
      "books": [
       {
        "t": "The Wild Zone",
+       "s": 0.5,
        "y": 2026,
        "n": "Set between The Lightning Thief and The Sea of Monsters. Fine any time after book 1."
       },
@@ -649,6 +651,7 @@
       },
       {
        "t": "Legend of the Dragon Slayer",
+       "s": -1,
        "y": 2021,
        "n": "Illustrated origin story. Read between books 4 and 5."
       },
@@ -719,6 +722,7 @@
       },
       {
        "t": "Erak's Ransom",
+       "s": 3.5,
        "y": 2007,
        "n": "Takes place between books 4 and 5, but read it here."
       },
@@ -746,11 +750,13 @@
      "books": [
       {
        "t": "The Tournament at Gorlan",
+       "s": -2,
        "y": 2015,
        "n": "Prequel: young Halt and Crowley."
       },
       {
        "t": "The Battle of Hackham Heath",
+       "s": -1,
        "y": 2016
       }
      ],
@@ -856,6 +862,7 @@
       },
       {
        "t": "Darkstalker",
+       "s": -1,
        "y": 2016,
        "n": "Legends prequel. Best after book 10."
       }
@@ -1189,6 +1196,7 @@
       },
       {
        "t": "Russian Roulette",
+       "s": -1,
        "y": 2013,
        "n": "Prequel about the assassin Yassen. Best after Scorpia Rising."
       },
@@ -1345,6 +1353,7 @@
      "books": [
       {
        "t": "La Belle Sauvage",
+       "s": -1,
        "y": 2017,
        "n": "Prequel. Lyra as a baby."
       },
@@ -1396,10 +1405,13 @@
       },
       {
        "t": "The Horse and His Boy",
-       "y": 1954
+       "s": 0.5,
+       "y": 1954,
+       "n": "Set during the reign in The Lion, the Witch and the Wardrobe."
       },
       {
        "t": "The Magician's Nephew",
+       "s": -1,
        "y": 1955,
        "n": "The prequel. How Narnia began."
       },
@@ -1470,6 +1482,7 @@
       },
       {
        "t": "New Spring",
+       "s": -1,
        "y": 2004,
        "n": "Prequel. Best after Knife of Dreams."
       },
@@ -1564,10 +1577,12 @@
      "books": [
       {
        "t": "Rise of the School for Good and Evil",
+       "s": -2,
        "y": 2022
       },
       {
        "t": "Fall of the School for Good and Evil",
+       "s": -1,
        "y": 2023
       }
      ]
@@ -1593,6 +1608,1645 @@
       {
        "t": "The Poisoned King",
        "y": 2025
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hungergames",
+   "name": "The Hunger Games",
+   "author": "Suzanne Collins",
+   "match": [
+    "Suzanne Collins"
+   ],
+   "intro": "Read the trilogy first, then the two prequels. Story order puts the prequels first, but they spoil less once you know the trilogy.",
+   "sections": [
+    {
+     "name": "The trilogy",
+     "books": [
+      {
+       "t": "The Hunger Games",
+       "y": 2008,
+       "n": "Start here."
+      },
+      {
+       "t": "Catching Fire",
+       "y": 2009
+      },
+      {
+       "t": "Mockingjay",
+       "y": 2010
+      }
+     ]
+    },
+    {
+     "name": "Prequels",
+     "books": [
+      {
+       "t": "The Ballad of Songbirds and Snakes",
+       "s": -2,
+       "y": 2020,
+       "n": "Young Coriolanus Snow at the 10th Hunger Games."
+      },
+      {
+       "t": "Sunrise on the Reaping",
+       "s": -1,
+       "y": 2025,
+       "n": "Haymitch's Games, the 50th."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "divergent",
+   "name": "Divergent",
+   "author": "Veronica Roth",
+   "match": [
+    "Veronica Roth"
+   ],
+   "intro": "Read the trilogy, then Four. Four's stories are told by Tobias and mostly happen before Divergent.",
+   "sections": [
+    {
+     "name": "The trilogy",
+     "books": [
+      {
+       "t": "Divergent",
+       "y": 2011,
+       "n": "Start here."
+      },
+      {
+       "t": "Insurgent",
+       "y": 2012
+      },
+      {
+       "t": "Allegiant",
+       "y": 2013
+      }
+     ]
+    },
+    {
+     "name": "Extras",
+     "books": [
+      {
+       "t": "Four: A Divergent Collection",
+       "s": -1,
+       "y": 2014,
+       "n": "Tobias's side of the story.",
+       "aka": [
+        "Four"
+       ]
+      },
+      {
+       "t": "We Can Be Mended",
+       "y": 2017,
+       "n": "Short epilogue set five years after Allegiant."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maze",
+   "name": "The Maze Runner",
+   "author": "James Dashner",
+   "match": [
+    "James Dashner"
+   ],
+   "intro": "Publication order is the way to go; the prequels give away mysteries the first books keep hidden.",
+   "sections": [
+    {
+     "name": "The Maze Runner",
+     "books": [
+      {
+       "t": "The Maze Runner",
+       "y": 2009,
+       "n": "Start here."
+      },
+      {
+       "t": "The Scorch Trials",
+       "y": 2010
+      },
+      {
+       "t": "The Death Cure",
+       "y": 2011
+      }
+     ]
+    },
+    {
+     "name": "Prequels",
+     "books": [
+      {
+       "t": "The Kill Order",
+       "s": -2,
+       "y": 2012,
+       "n": "13 years before the Maze."
+      },
+      {
+       "t": "The Fever Code",
+       "s": -1,
+       "y": 2016,
+       "n": "How the Maze was built. Read after The Death Cure."
+      },
+      {
+       "t": "Crank Palace",
+       "s": 2.5,
+       "y": 2020,
+       "n": "Novella about Newt, during The Death Cure."
+      }
+     ]
+    },
+    {
+     "name": "The Maze Cutter",
+     "books": [
+      {
+       "t": "The Maze Cutter",
+       "y": 2022,
+       "n": "73 years later."
+      },
+      {
+       "t": "The Godhead Complex",
+       "y": 2023
+      },
+      {
+       "t": "The Infinite Glade",
+       "y": 2025,
+       "n": "The finale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "artemis",
+   "name": "Artemis Fowl",
+   "author": "Eoin Colfer",
+   "match": [
+    "Eoin Colfer"
+   ],
+   "intro": "Eight books, then the Fowl Twins spin-off about his little brothers.",
+   "sections": [
+    {
+     "name": "Artemis Fowl",
+     "books": [
+      {
+       "t": "Artemis Fowl",
+       "y": 2001,
+       "n": "Start here."
+      },
+      {
+       "t": "The Arctic Incident",
+       "y": 2002
+      },
+      {
+       "t": "The Eternity Code",
+       "y": 2003
+      },
+      {
+       "t": "The Opal Deception",
+       "y": 2005
+      },
+      {
+       "t": "The Lost Colony",
+       "y": 2006
+      },
+      {
+       "t": "The Time Paradox",
+       "y": 2008
+      },
+      {
+       "t": "The Atlantis Complex",
+       "y": 2010
+      },
+      {
+       "t": "The Last Guardian",
+       "y": 2012
+      }
+     ]
+    },
+    {
+     "name": "The Fowl Twins",
+     "books": [
+      {
+       "t": "The Fowl Twins",
+       "y": 2019,
+       "n": "After The Last Guardian."
+      },
+      {
+       "t": "Deny All Charges",
+       "y": 2020
+      },
+      {
+       "t": "Get What They Deserve",
+       "y": 2021
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ember",
+   "name": "The Books of Ember",
+   "author": "Jeanne DuPrau",
+   "match": [
+    "Jeanne DuPrau"
+   ],
+   "intro": "Publication order. The Prophet of Yonwood is a prequel set long before Ember.",
+   "sections": [
+    {
+     "name": "The Books of Ember",
+     "books": [
+      {
+       "t": "The City of Ember",
+       "y": 2003,
+       "n": "Start here."
+      },
+      {
+       "t": "The People of Sparks",
+       "y": 2004
+      },
+      {
+       "t": "The Prophet of Yonwood",
+       "s": -1,
+       "y": 2006,
+       "n": "Prequel. Different characters; explains how Ember began."
+      },
+      {
+       "t": "The Diamond of Darkhold",
+       "y": 2008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peregrine",
+   "name": "Miss Peregrine's Peculiar Children",
+   "author": "Ransom Riggs",
+   "match": [
+    "Ransom Riggs"
+   ],
+   "intro": "Six novels in order. Tales of the Peculiar is a side book of fairy tales from the same world.",
+   "sections": [
+    {
+     "name": "Main series",
+     "books": [
+      {
+       "t": "Miss Peregrine's Home for Peculiar Children",
+       "y": 2011
+      },
+      {
+       "t": "Hollow City",
+       "y": 2014
+      },
+      {
+       "t": "Library of Souls",
+       "y": 2015
+      },
+      {
+       "t": "A Map of Days",
+       "y": 2018,
+       "n": "Starts a second arc set in America."
+      },
+      {
+       "t": "The Conference of the Birds",
+       "y": 2020
+      },
+      {
+       "t": "The Desolations of Devil's Acre",
+       "y": 2021
+      }
+     ]
+    },
+    {
+     "name": "Extras",
+     "books": [
+      {
+       "t": "Tales of the Peculiar",
+       "y": 2016,
+       "n": "Any time after Library of Souls."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cityspies",
+   "name": "City Spies",
+   "author": "James Ponti",
+   "match": [
+    "James Ponti"
+   ],
+   "intro": "Kid spy team based in Scotland. Read in order.",
+   "sections": [
+    {
+     "name": "City Spies",
+     "books": [
+      {
+       "t": "City Spies",
+       "y": 2020,
+       "n": "Start here."
+      },
+      {
+       "t": "Golden Gate",
+       "y": 2021
+      },
+      {
+       "t": "Forbidden City",
+       "y": 2022
+      },
+      {
+       "t": "City of the Dead",
+       "y": 2023
+      },
+      {
+       "t": "Mission Manhattan",
+       "y": 2024
+      },
+      {
+       "t": "London Calling",
+       "y": 2025
+      },
+      {
+       "t": "Europa",
+       "y": 2026
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sevenwonders",
+   "name": "Seven Wonders",
+   "author": "Peter Lerangis",
+   "match": [
+    "Peter Lerangis"
+   ],
+   "intro": "Five books, read in order.",
+   "sections": [
+    {
+     "name": "Seven Wonders",
+     "books": [
+      {
+       "t": "The Colossus Rises",
+       "y": 2013
+      },
+      {
+       "t": "Lost in Babylon",
+       "y": 2013
+      },
+      {
+       "t": "The Tomb of Shadows",
+       "y": 2014
+      },
+      {
+       "t": "The Curse of the King",
+       "y": 2015
+      },
+      {
+       "t": "The Legend of the Rift",
+       "y": 2015
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maxeinstein",
+   "name": "Max Einstein",
+   "author": "James Patterson",
+   "match": [
+    "James Patterson"
+   ],
+   "intro": "Four books with Chris Grabenstein, in order.",
+   "sections": [
+    {
+     "name": "Max Einstein",
+     "books": [
+      {
+       "t": "Max Einstein: The Genius Experiment",
+       "y": 2018,
+       "aka": [
+        "The Genius Experiment"
+       ]
+      },
+      {
+       "t": "Max Einstein: Rebels with a Cause",
+       "y": 2019,
+       "aka": [
+        "Rebels with a Cause"
+       ]
+      },
+      {
+       "t": "Max Einstein Saves the Future",
+       "y": 2020,
+       "aka": [
+        "Saves the Future"
+       ]
+      },
+      {
+       "t": "Max Einstein: World Champions!",
+       "y": 2021,
+       "aka": [
+        "World Champions!"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thrawn",
+   "name": "Star Wars: Thrawn",
+   "author": "Timothy Zahn",
+   "match": [
+    "Timothy Zahn"
+   ],
+   "intro": "The original Thrawn trilogy picks up five years after Return of the Jedi. The newer Thrawn books are a separate story.",
+   "sections": [
+    {
+     "name": "The Thrawn Trilogy",
+     "books": [
+      {
+       "t": "Heir to the Empire",
+       "y": 1991,
+       "n": "Start here."
+      },
+      {
+       "t": "Dark Force Rising",
+       "y": 1992
+      },
+      {
+       "t": "The Last Command",
+       "y": 1993
+      }
+     ]
+    },
+    {
+     "name": "Thrawn (new canon)",
+     "books": [
+      {
+       "t": "Thrawn",
+       "y": 2017,
+       "n": "Thrawn's rise in the Empire. Stands on its own."
+      },
+      {
+       "t": "Thrawn: Alliances",
+       "y": 2018,
+       "aka": [
+        "Alliances"
+       ]
+      },
+      {
+       "t": "Thrawn: Treason",
+       "y": 2019,
+       "aka": [
+        "Treason"
+       ]
+      }
+     ],
+     "side": true
+    }
+   ]
+  },
+  {
+   "id": "landover",
+   "name": "Magic Kingdom of Landover",
+   "author": "Terry Brooks",
+   "match": [],
+   "intro": "Six books, read in order. Lighter than Shannara.",
+   "sections": [
+    {
+     "name": "Landover",
+     "books": [
+      {
+       "t": "Magic Kingdom for Sale—Sold!",
+       "y": 1986,
+       "aka": [
+        "Magic Kingdom for Sale--sold!",
+        "Magic Kingdom for Sale Sold"
+       ]
+      },
+      {
+       "t": "The Black Unicorn",
+       "y": 1987
+      },
+      {
+       "t": "Wizard at Large",
+       "y": 1988
+      },
+      {
+       "t": "The Tangle Box",
+       "y": 1994
+      },
+      {
+       "t": "Witches' Brew",
+       "y": 1995
+      },
+      {
+       "t": "A Princess of Landover",
+       "y": 2009,
+       "n": "Ben's daughter Mistaya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shannara",
+   "name": "Shannara",
+   "author": "Terry Brooks",
+   "match": [
+    "Terry Brooks"
+   ],
+   "intro": "Read order follows publication, which is how most fans recommend it. Story order starts thousands of years earlier with the Genesis books and spoils some reveals.",
+   "sections": [
+    {
+     "name": "The Original Trilogy",
+     "books": [
+      {
+       "t": "The Sword of Shannara",
+       "y": 1977,
+       "n": "Start here.",
+       "aka": [
+        "The Sword of Shannara Trilogy"
+       ]
+      },
+      {
+       "t": "The Elfstones of Shannara",
+       "y": 1982,
+       "aka": [
+        "The Sword of Shannara Trilogy"
+       ]
+      },
+      {
+       "t": "The Wishsong of Shannara",
+       "y": 1985,
+       "aka": [
+        "The Sword of Shannara Trilogy"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The Heritage of Shannara",
+     "books": [
+      {
+       "t": "The Scions of Shannara",
+       "y": 1990
+      },
+      {
+       "t": "The Druid of Shannara",
+       "y": 1991
+      },
+      {
+       "t": "The Elf Queen of Shannara",
+       "y": 1992
+      },
+      {
+       "t": "The Talismans of Shannara",
+       "y": 1993
+      }
+     ]
+    },
+    {
+     "name": "Prequel",
+     "books": [
+      {
+       "t": "First King of Shannara",
+       "s": -1,
+       "y": 1996,
+       "n": "Prequel to The Sword of Shannara."
+      }
+     ]
+    },
+    {
+     "name": "The Voyage of the Jerle Shannara",
+     "books": [
+      {
+       "t": "Ilse Witch",
+       "y": 2000
+      },
+      {
+       "t": "Antrax",
+       "y": 2001
+      },
+      {
+       "t": "Morgawr",
+       "y": 2002
+      }
+     ]
+    },
+    {
+     "name": "High Druid of Shannara",
+     "books": [
+      {
+       "t": "Jarka Ruus",
+       "y": 2003
+      },
+      {
+       "t": "Tanequil",
+       "y": 2004
+      },
+      {
+       "t": "Straken",
+       "y": 2005
+      }
+     ]
+    },
+    {
+     "name": "Genesis of Shannara",
+     "books": [
+      {
+       "t": "Armageddon's Children",
+       "s": -6,
+       "y": 2006,
+       "n": "Our world, after it falls. Starts the story order."
+      },
+      {
+       "t": "The Elves of Cintra",
+       "s": -5,
+       "y": 2007
+      },
+      {
+       "t": "The Gypsy Morph",
+       "s": -4,
+       "y": 2008
+      }
+     ]
+    },
+    {
+     "name": "Legends of Shannara",
+     "books": [
+      {
+       "t": "Bearers of the Black Staff",
+       "s": -3,
+       "y": 2010
+      },
+      {
+       "t": "The Measure of the Magic",
+       "s": -2,
+       "y": 2011
+      }
+     ]
+    },
+    {
+     "name": "The Dark Legacy of Shannara",
+     "books": [
+      {
+       "t": "Wards of Faerie",
+       "y": 2012
+      },
+      {
+       "t": "Bloodfire Quest",
+       "y": 2013
+      },
+      {
+       "t": "Witch Wraith",
+       "y": 2013
+      }
+     ]
+    },
+    {
+     "name": "The Defenders of Shannara",
+     "books": [
+      {
+       "t": "The High Druid's Blade",
+       "y": 2014
+      },
+      {
+       "t": "The Darkling Child",
+       "y": 2015
+      },
+      {
+       "t": "The Sorcerer's Daughter",
+       "y": 2016
+      }
+     ]
+    },
+    {
+     "name": "The Fall of Shannara",
+     "books": [
+      {
+       "t": "The Black Elfstone",
+       "y": 2017
+      },
+      {
+       "t": "The Skaar Invasion",
+       "y": 2018
+      },
+      {
+       "t": "The Stiehl Assassin",
+       "y": 2019
+      },
+      {
+       "t": "The Last Druid",
+       "y": 2020,
+       "n": "The finale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bazil",
+   "name": "Bazil Broketail",
+   "author": "Christopher Rowley",
+   "match": [
+    "Christopher Rowley"
+   ],
+   "intro": "Seven books about a dragon soldier and his dragonboy. Read in order. Newer ebook editions are titled Battle Dragons.",
+   "sections": [
+    {
+     "name": "Bazil Broketail",
+     "books": [
+      {
+       "t": "Bazil Broketail",
+       "y": 1992,
+       "n": "Start here."
+      },
+      {
+       "t": "A Sword for a Dragon",
+       "y": 1993
+      },
+      {
+       "t": "Dragons of War",
+       "y": 1994
+      },
+      {
+       "t": "Battledragon",
+       "y": 1995
+      },
+      {
+       "t": "A Dragon at World's End",
+       "y": 1997,
+       "aka": [
+        "A Dragon at Worlds' End"
+       ]
+      },
+      {
+       "t": "The Dragons of Argonath",
+       "y": 1998
+      },
+      {
+       "t": "Dragon Ultimate",
+       "y": 1999
+      }
+     ]
+    },
+    {
+     "name": "Side story",
+     "books": [
+      {
+       "t": "The Wizard and the Floating City",
+       "y": 1996,
+       "n": "Same world, different characters. Optional."
+      }
+     ],
+     "side": true
+    }
+   ]
+  },
+  {
+   "id": "willwilder",
+   "name": "Will Wilder",
+   "author": "Raymond Arroyo",
+   "match": [
+    "Raymond Arroyo"
+   ],
+   "intro": "Three books, read in order.",
+   "sections": [
+    {
+     "name": "Will Wilder",
+     "books": [
+      {
+       "t": "The Relic of Perilous Falls",
+       "y": 2016,
+       "aka": [
+        "Will Wilder #1: The Relic of Perilous Falls"
+       ]
+      },
+      {
+       "t": "The Lost Staff of Wonders",
+       "aka": [
+        "Will Wilder #2: The Lost Staff of Wonders"
+       ]
+      },
+      {
+       "t": "The Amulet of Power",
+       "aka": [
+        "Will Wilder #3: The Amulet of Power"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "treehouse",
+   "name": "The Treehouse Books",
+   "author": "Andy Griffiths",
+   "match": [
+    "Andy Griffiths"
+   ],
+   "intro": "Any order works, but the numbers go up 13 floors at a time.",
+   "sections": [
+    {
+     "name": "Treehouse",
+     "books": [
+      {
+       "t": "The 13-Story Treehouse",
+       "y": 2011,
+       "aka": [
+        "The 13-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 26-Story Treehouse",
+       "y": 2012,
+       "aka": [
+        "The 26-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 39-Story Treehouse",
+       "y": 2013,
+       "aka": [
+        "The 39-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 52-Story Treehouse",
+       "y": 2014,
+       "aka": [
+        "The 52-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 65-Story Treehouse",
+       "y": 2015,
+       "aka": [
+        "The 65-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 78-Story Treehouse",
+       "y": 2016,
+       "aka": [
+        "The 78-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 91-Story Treehouse",
+       "y": 2017,
+       "aka": [
+        "The 91-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 104-Story Treehouse",
+       "y": 2018,
+       "aka": [
+        "The 104-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 117-Story Treehouse",
+       "y": 2019,
+       "aka": [
+        "The 117-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 130-Story Treehouse",
+       "y": 2020,
+       "aka": [
+        "The 130-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 143-Story Treehouse",
+       "y": 2021,
+       "aka": [
+        "The 143-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 156-Story Treehouse",
+       "y": 2022,
+       "aka": [
+        "The 156-Storey Treehouse"
+       ]
+      },
+      {
+       "t": "The 169-Story Treehouse",
+       "y": 2023,
+       "aka": [
+        "The 169-Storey Treehouse"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bignate",
+   "name": "Big Nate",
+   "author": "Lincoln Peirce",
+   "match": [
+    "Lincoln Peirce"
+   ],
+   "intro": "The eight novels, in order. The comic collections (like Big Nate Out Loud and Goes Bananas) can be read in any order.",
+   "sections": [
+    {
+     "name": "Big Nate novels",
+     "books": [
+      {
+       "t": "Big Nate: In a Class by Himself",
+       "y": 2010,
+       "aka": [
+        "In a Class by Himself"
+       ]
+      },
+      {
+       "t": "Big Nate Strikes Again",
+       "y": 2010
+      },
+      {
+       "t": "Big Nate on a Roll",
+       "y": 2011
+      },
+      {
+       "t": "Big Nate Goes for Broke",
+       "y": 2012
+      },
+      {
+       "t": "Big Nate Flips Out",
+       "y": 2013
+      },
+      {
+       "t": "Big Nate Lives It Up",
+       "y": 2014
+      },
+      {
+       "t": "Big Nate Blasts Off",
+       "y": 2015
+      },
+      {
+       "t": "Big Nate: In the Zone",
+       "y": 2016
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "isurvived",
+   "name": "I Survived",
+   "author": "Lauren Tarshis",
+   "match": [
+    "Lauren Tarshis"
+   ],
+   "intro": "Every book stands alone, so read them in any order. Numbered by publication.",
+   "sections": [
+    {
+     "name": "I Survived",
+     "books": [
+      {
+       "t": "I Survived the Sinking of the Titanic, 1912",
+       "y": 2010
+      },
+      {
+       "t": "I Survived the Shark Attacks of 1916",
+       "y": 2010
+      },
+      {
+       "t": "I Survived Hurricane Katrina, 2005",
+       "y": 2011
+      },
+      {
+       "t": "I Survived the Bombing of Pearl Harbor, 1941",
+       "y": 2011
+      },
+      {
+       "t": "I Survived the San Francisco Earthquake, 1906",
+       "y": 2012
+      },
+      {
+       "t": "I Survived the Attacks of September 11, 2001",
+       "y": 2012
+      },
+      {
+       "t": "I Survived the Battle of Gettysburg, 1863",
+       "y": 2013
+      },
+      {
+       "t": "I Survived the Japanese Tsunami, 2011",
+       "y": 2013
+      },
+      {
+       "t": "I Survived the Nazi Invasion, 1944",
+       "y": 2014
+      },
+      {
+       "t": "I Survived the Destruction of Pompeii, AD 79",
+       "y": 2014
+      },
+      {
+       "t": "I Survived the Great Chicago Fire, 1871",
+       "y": 2015
+      },
+      {
+       "t": "I Survived the Joplin Tornado, 2011",
+       "y": 2015
+      },
+      {
+       "t": "I Survived the Hindenburg Disaster, 1937",
+       "y": 2016
+      },
+      {
+       "t": "I Survived the Eruption of Mount St. Helens, 1980",
+       "y": 2016
+      },
+      {
+       "t": "I Survived the American Revolution, 1776",
+       "y": 2017
+      },
+      {
+       "t": "I Survived the Children's Blizzard, 1888",
+       "y": 2018
+      },
+      {
+       "t": "I Survived the Attack of the Grizzlies, 1967",
+       "y": 2018
+      },
+      {
+       "t": "I Survived the Battle of D-Day, 1944",
+       "y": 2019
+      },
+      {
+       "t": "I Survived the Great Molasses Flood, 1919",
+       "y": 2019
+      },
+      {
+       "t": "I Survived the California Wildfires, 2018",
+       "y": 2020
+      },
+      {
+       "t": "I Survived the Galveston Hurricane, 1900",
+       "y": 2021
+      },
+      {
+       "t": "I Survived the Wellington Avalanche, 1910",
+       "y": 2022
+      },
+      {
+       "t": "I Survived the Great Alaska Earthquake, 1964",
+       "y": 2023
+      },
+      {
+       "t": "I Survived the Black Death, 1348",
+       "y": 2024
+      },
+      {
+       "t": "I Survived the Dust Bowl, 1935",
+       "y": 2025
+      },
+      {
+       "t": "I Survived the Night of the Lions, 2025",
+       "y": 2026
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goosebumps",
+   "name": "Goosebumps (original 62)",
+   "author": "R. L. Stine",
+   "match": [
+    "R. L. Stine",
+    "R.L. Stine"
+   ],
+   "intro": "Any order works. This is the original 1992 to 1997 run. He has also read books from the later spin-offs (HorrorLand, Most Wanted), which aren't listed here.",
+   "sections": [
+    {
+     "name": "Goosebumps",
+     "books": [
+      {
+       "t": "Welcome to Dead House",
+       "y": 1992
+      },
+      {
+       "t": "Stay Out of the Basement",
+       "y": 1992
+      },
+      {
+       "t": "Monster Blood",
+       "y": 1992
+      },
+      {
+       "t": "Say Cheese and Die!",
+       "y": 1992
+      },
+      {
+       "t": "The Curse of the Mummy's Tomb",
+       "y": 1993
+      },
+      {
+       "t": "Let's Get Invisible!",
+       "y": 1993
+      },
+      {
+       "t": "Night of the Living Dummy",
+       "y": 1993
+      },
+      {
+       "t": "The Girl Who Cried Monster",
+       "y": 1993
+      },
+      {
+       "t": "Welcome to Camp Nightmare",
+       "y": 1993
+      },
+      {
+       "t": "The Ghost Next Door",
+       "y": 1993
+      },
+      {
+       "t": "The Haunted Mask",
+       "y": 1993
+      },
+      {
+       "t": "Be Careful What You Wish For...",
+       "y": 1993
+      },
+      {
+       "t": "Piano Lessons Can Be Murder",
+       "y": 1993
+      },
+      {
+       "t": "The Werewolf of Fever Swamp",
+       "y": 1993
+      },
+      {
+       "t": "You Can't Scare Me!",
+       "y": 1994
+      },
+      {
+       "t": "One Day at HorrorLand",
+       "y": 1994
+      },
+      {
+       "t": "Why I'm Afraid of Bees",
+       "y": 1994
+      },
+      {
+       "t": "Monster Blood II",
+       "y": 1994
+      },
+      {
+       "t": "Deep Trouble",
+       "y": 1994
+      },
+      {
+       "t": "The Scarecrow Walks at Midnight",
+       "y": 1994
+      },
+      {
+       "t": "Go Eat Worms!",
+       "y": 1994
+      },
+      {
+       "t": "Ghost Beach",
+       "y": 1994
+      },
+      {
+       "t": "Return of the Mummy",
+       "y": 1994
+      },
+      {
+       "t": "Phantom of the Auditorium",
+       "y": 1994
+      },
+      {
+       "t": "Attack of the Mutant",
+       "y": 1994
+      },
+      {
+       "t": "My Hairiest Adventure",
+       "y": 1994
+      },
+      {
+       "t": "A Night in Terror Tower",
+       "y": 1995
+      },
+      {
+       "t": "The Cuckoo Clock of Doom",
+       "y": 1995
+      },
+      {
+       "t": "Monster Blood III",
+       "y": 1995
+      },
+      {
+       "t": "It Came from Beneath the Sink!",
+       "y": 1995
+      },
+      {
+       "t": "Night of the Living Dummy II",
+       "y": 1995
+      },
+      {
+       "t": "The Barking Ghost",
+       "y": 1995
+      },
+      {
+       "t": "The Horror at Camp Jellyjam",
+       "y": 1995
+      },
+      {
+       "t": "Revenge of the Lawn Gnomes",
+       "y": 1995
+      },
+      {
+       "t": "A Shocker on Shock Street",
+       "y": 1995
+      },
+      {
+       "t": "The Haunted Mask II",
+       "y": 1995
+      },
+      {
+       "t": "The Headless Ghost",
+       "y": 1995
+      },
+      {
+       "t": "The Abominable Snowman of Pasadena",
+       "y": 1995
+      },
+      {
+       "t": "How I Got My Shrunken Head",
+       "y": 1996
+      },
+      {
+       "t": "Night of the Living Dummy III",
+       "y": 1996
+      },
+      {
+       "t": "Bad Hare Day",
+       "y": 1996
+      },
+      {
+       "t": "Egg Monsters from Mars",
+       "y": 1996
+      },
+      {
+       "t": "The Beast from the East",
+       "y": 1996
+      },
+      {
+       "t": "Say Cheese and Die—Again!",
+       "y": 1996
+      },
+      {
+       "t": "Ghost Camp",
+       "y": 1996
+      },
+      {
+       "t": "How to Kill a Monster",
+       "y": 1996
+      },
+      {
+       "t": "Legend of the Lost Legend",
+       "y": 1996
+      },
+      {
+       "t": "Attack of the Jack-O'-Lanterns",
+       "y": 1996
+      },
+      {
+       "t": "Vampire Breath",
+       "y": 1996
+      },
+      {
+       "t": "Calling All Creeps!",
+       "y": 1996
+      },
+      {
+       "t": "Beware, the Snowman",
+       "y": 1997
+      },
+      {
+       "t": "How I Learned to Fly",
+       "y": 1997
+      },
+      {
+       "t": "Chicken Chicken",
+       "y": 1997
+      },
+      {
+       "t": "Don't Go to Sleep!",
+       "y": 1997
+      },
+      {
+       "t": "The Blob That Ate Everyone",
+       "y": 1997
+      },
+      {
+       "t": "The Curse of Camp Cold Lake",
+       "y": 1997
+      },
+      {
+       "t": "My Best Friend Is Invisible",
+       "y": 1997
+      },
+      {
+       "t": "Deep Trouble II",
+       "y": 1997
+      },
+      {
+       "t": "The Haunted School",
+       "y": 1997
+      },
+      {
+       "t": "Werewolf Skin",
+       "y": 1997
+      },
+      {
+       "t": "I Live in Your Basement!",
+       "y": 1997
+      },
+      {
+       "t": "Monster Blood IV",
+       "y": 1997
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asterix",
+   "name": "Asterix",
+   "author": "René Goscinny and Albert Uderzo",
+   "match": [
+    "Goscinny",
+    "Uderzo"
+   ],
+   "intro": "Any order works. Numbered by original publication. The 3-in-1 library volumes count for each album inside.",
+   "sections": [
+    {
+     "name": "Asterix",
+     "books": [
+      {
+       "t": "Asterix the Gaul",
+       "aka": [
+        "Asterix. Volume 1"
+       ]
+      },
+      {
+       "t": "Asterix and the Golden Sickle",
+       "aka": [
+        "Asterix. Volume 1"
+       ]
+      },
+      {
+       "t": "Asterix and the Goths",
+       "aka": [
+        "Asterix. Volume 1"
+       ]
+      },
+      {
+       "t": "Asterix the Gladiator",
+       "aka": [
+        "Asterix. Volume 2",
+        "Asterix. Volume 2, Collecting Asterix the Gladiator, Asterix and the Banquet, Asterix and Cleopatra"
+       ]
+      },
+      {
+       "t": "Asterix and the Banquet",
+       "aka": [
+        "Asterix. Volume 2",
+        "Asterix. Volume 2, Collecting Asterix the Gladiator, Asterix and the Banquet, Asterix and Cleopatra"
+       ]
+      },
+      {
+       "t": "Asterix and Cleopatra",
+       "aka": [
+        "Asterix. Volume 2",
+        "Asterix. Volume 2, Collecting Asterix the Gladiator, Asterix and the Banquet, Asterix and Cleopatra"
+       ]
+      },
+      {
+       "t": "Asterix and the Big Fight",
+       "aka": [
+        "Asterix. Volume Three"
+       ]
+      },
+      {
+       "t": "Asterix in Britain",
+       "aka": [
+        "Asterix. Volume Three"
+       ]
+      },
+      {
+       "t": "Asterix and the Normans",
+       "aka": [
+        "Asterix. Volume Three"
+       ]
+      },
+      {
+       "t": "Asterix the Legionary",
+       "aka": [
+        "Asterix. Volume 4"
+       ]
+      },
+      {
+       "t": "Asterix and the Chieftain's Shield",
+       "aka": [
+        "Asterix. Volume 4"
+       ]
+      },
+      {
+       "t": "Asterix at the Olympic Games",
+       "aka": [
+        "Asterix. Volume 4"
+       ]
+      },
+      {
+       "t": "Asterix and the Cauldron",
+       "aka": [
+        "Asterix. Volume 5"
+       ]
+      },
+      {
+       "t": "Asterix in Spain",
+       "aka": [
+        "Asterix. Volume 5"
+       ]
+      },
+      {
+       "t": "Asterix and the Roman Agent",
+       "aka": [
+        "Asterix. Volume 5"
+       ]
+      },
+      {
+       "t": "Asterix in Switzerland",
+       "aka": [
+        "Asterix. Volume 6"
+       ]
+      },
+      {
+       "t": "The Mansions of the Gods",
+       "aka": [
+        "Asterix. Volume 6"
+       ]
+      },
+      {
+       "t": "Asterix and the Laurel Wreath",
+       "aka": [
+        "Asterix. Volume 6"
+       ]
+      },
+      {
+       "t": "Asterix and the Soothsayer",
+       "aka": [
+        "Asterix. Volume Seven"
+       ]
+      },
+      {
+       "t": "Asterix in Corsica",
+       "aka": [
+        "Asterix. Volume Seven"
+       ]
+      },
+      {
+       "t": "Asterix and Caesar's Gift",
+       "aka": [
+        "Asterix. Volume Seven"
+       ]
+      },
+      {
+       "t": "Asterix and the Great Crossing",
+       "aka": [
+        "Asterix. Volume 8"
+       ]
+      },
+      {
+       "t": "Obelix and Co.",
+       "aka": [
+        "Asterix. Volume 8"
+       ]
+      },
+      {
+       "t": "Asterix in Belgium",
+       "aka": [
+        "Asterix. Volume 8"
+       ]
+      },
+      {
+       "t": "Asterix and the Great Divide",
+       "aka": [
+        "Asterix. Volume 9"
+       ]
+      },
+      {
+       "t": "Asterix and the Black Gold",
+       "aka": [
+        "Asterix. Volume 9"
+       ]
+      },
+      {
+       "t": "Asterix and Son",
+       "aka": [
+        "Asterix. Volume 9"
+       ]
+      },
+      {
+       "t": "Asterix and the Magic Carpet",
+       "aka": [
+        "Asterix. Volume 10"
+       ]
+      },
+      {
+       "t": "Asterix and the Secret Weapon",
+       "aka": [
+        "Asterix. Volume 10"
+       ]
+      },
+      {
+       "t": "Asterix and Obelix All at Sea",
+       "aka": [
+        "Asterix. Volume 10"
+       ]
+      },
+      {
+       "t": "Asterix and the Actress",
+       "aka": [
+        "Asterix. Volume 11"
+       ]
+      },
+      {
+       "t": "Asterix and the Class Act",
+       "aka": [
+        "Asterix. Volume 11"
+       ]
+      },
+      {
+       "t": "Asterix and the Falling Sky",
+       "aka": [
+        "Asterix. Volume 11"
+       ]
+      },
+      {
+       "t": "Asterix and Obelix's Birthday",
+       "aka": [
+        "Asterix. Volume 12"
+       ]
+      },
+      {
+       "t": "Asterix and the Picts",
+       "aka": [
+        "Asterix. Volume 12"
+       ]
+      },
+      {
+       "t": "Asterix and the Missing Scroll",
+       "aka": [
+        "Asterix. Volume 12"
+       ]
+      },
+      {
+       "t": "Asterix and the Chariot Race",
+       "aka": [
+        "Asterix. Volume 13"
+       ]
+      },
+      {
+       "t": "Asterix and the Chieftain's Daughter",
+       "aka": [
+        "Asterix. Volume 13"
+       ]
+      },
+      {
+       "t": "Asterix and the Griffin",
+       "aka": [
+        "Asterix. Volume 13"
+       ]
+      },
+      {
+       "t": "Asterix and the White Iris",
+       "aka": [
+        "Asterix. Volume 14"
+       ]
+      },
+      {
+       "t": "Asterix in Lusitania",
+       "aka": [
+        "Asterix. Volume 14"
+       ]
       }
      ]
     }
